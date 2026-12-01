@@ -9,4 +9,5 @@
 - [x] Stage 5: Word bank (304 words, 13 categories) + picture-choice and memory games with category filter.
 - [ ] Stage 5 review: native-speaker review of word bank wording and pictures (needs user).- [x] Studio step 1: 339-sticker library (12 categories, public/js/sticker-library.js), on-canvas resize/rotate/delete handles, two-finger pinch, sticker strip for switching, tool preview under finger.
 - [x] Studio step 2a: fit-to-screen layout (canvas pinned, tools beside it on desktop, scrollable panel on phone).
-- [ ] Studio step 2b: cartoon coloring art from open-licence sources, new corners (feelings, directions, colors), new stories, file splitting.
+- [x] Studio step 2b-1: 65 OpenMoji cartoon line drawings (local, CC BY-SA).
+- [ ] Studio step 2b-2: new corners (feelings, directions, colors), new stories, file splitting.

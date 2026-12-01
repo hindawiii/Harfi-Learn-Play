@@ -17,7 +17,8 @@
     this._bind();
   }
 
-  HarfiColor.prototype.loadSource = function (src) {
+  HarfiColor.prototype.loadSource = function (src, opts) {
+    this.allowBg = !!(opts && opts.allowBg);
     this.paint.getContext('2d').clearRect(0, 0, W, H);
     this.undo = []; this.redo = []; this.masks = {};
     const d = src.getContext('2d').getImageData(0, 0, W, H).data;
@@ -86,7 +87,7 @@
     const x = Math.round(p.x), y = Math.round(p.y);
     if (!this.labels || x < 0 || y < 0 || x >= W || y >= H) return 0;
     const id = this.labels[y * W + x];
-    return id && id !== this.bg ? id : 0;
+    return id && (id !== this.bg || this.allowBg) ? id : 0;
   };
   HarfiColor.prototype._save = function () {
     this.undo.push(this.pctx.getImageData(0, 0, W, H));
@@ -210,5 +211,12 @@
     });
   };
 
+  HarfiColor.urlSource = function (url) {
+    return new Promise((res, rej) => {
+      const img = new Image();
+      img.onload = () => { const c = mk(), x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.drawImage(img, 30, 30, W - 60, H - 60); res(c); };
+      img.onerror = rej; img.src = url;
+    });
+  };
   window.HarfiColor = HarfiColor;
 })();

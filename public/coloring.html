@@ -90,6 +90,7 @@
       <button class="shape-cat" data-cat="enletter">🔡 حروف إنجليزية</button>
       <button class="shape-cat" data-cat="arnum">🔢 أرقام عربية</button>
       <button class="shape-cat" data-cat="ennum">1️⃣ أرقام إنجليزية</button>
+      <button class="shape-cat" data-cat="cartoon">🎨 رسومات كرتونية</button>
       <button class="shape-cat" data-cat="animal">🐪 حيوانات</button>
       <button class="shape-cat" data-cat="object">🏠 أشياء</button>
       <button class="shape-cat" data-cat="nature">🌳 طبيعة</button>
@@ -224,6 +225,7 @@
 <script src="/js/i18n.js"></script>
 <script src="/js/coloring-shapes.js"></script>
 <script src="/js/coloring-shapes-2.js"></script>
+<script src="/js/coloring-openmoji.js"></script>
 <script src="/js/sticker-library.js"></script>
 <script src="/js/draw-engine.js"></script>
 <script src="/js/color-engine.js"></script>
@@ -284,7 +286,7 @@ function renderShapes(){
   const grid = document.getElementById('shapes-grid');
   grid.innerHTML = list.map((s,i)=>`
     <div class="shape-thumb ${i===0?'active':''}" data-idx="${SHAPES.indexOf(s)}">
-      <svg viewBox="0 0 400 400">${uniqSvg(s.svg)}</svg>
+      ${s.url?`<img src="${s.url}" alt="" loading="lazy" style="width:100%;aspect-ratio:1">`:`<svg viewBox="0 0 400 400">${uniqSvg(s.svg)}</svg>`}
       <div class="lbl">${s.name}</div>
     </div>
   `).join('');
@@ -307,11 +309,11 @@ async function loadShape(idx){
   currentShapeIdx = idx;
   const s = SHAPES[idx], token = ++loadToken;
   const glyph = ['arletter','enletter','arnum','ennum'].includes(s.cat);
-  const src = glyph ? await HarfiColor.glyphSource(s.name) : await HarfiColor.svgSource(s.svg);
+  const src = glyph ? await HarfiColor.glyphSource(s.name) : s.url ? await HarfiColor.urlSource(s.url) : await HarfiColor.svgSource(s.svg);
   if (token !== loadToken) return;
   const p = getPainter();
   p.color = currentColor;
-  p.loadSource(src);
+  p.loadSource(src, { allowBg: !!s.url });
 }
 function undoColor(){ getPainter().undoStep(); }
 function redoColor(){ getPainter().redoStep(); }
