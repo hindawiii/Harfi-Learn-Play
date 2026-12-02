@@ -21,6 +21,7 @@ window.HARFI_CORNERS = {
     { e: '📥', ar: 'داخل', en: 'Inside' }, { e: '📤', ar: 'خارج', en: 'Outside' },
     { e: '🔼', ar: 'قريب', en: 'Near' }, { e: '🔭', ar: 'بعيد', en: 'Far' },
     { e: '🧭', ar: 'شمال', en: 'North' }, { e: '🌅', ar: 'شرق', en: 'East' },
+    { e: '⬇️', ar: 'جنوب', en: 'South' }, { e: '🌇', ar: 'غرب', en: 'West' },
   ]},
   colors: { ico: '🌈', ar: 'الألوان', en: 'Colors', items: [
     { c: '#E53935', e: '🍎', ar: 'أحمر', en: 'Red' }, { c: '#1E88E5', e: '🐳', ar: 'أزرق', en: 'Blue' },

@@ -4,44 +4,39 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>اكتشف: المشاعر والاتجاهات والألوان - حرفي</title>
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="og:title" content="اكتشف العالم — حرفي" />
+<meta property="og:description" content="تعلّم المشاعر والاتجاهات والألوان بالعربية والإنجليزية مع ألعاب وخلط الألوان." />
 <meta name="description" content="ركن المشاعر والاتجاهات والألوان للأطفال بالعربية والإنجليزية مع ألعاب ومختبر خلط الألوان." />
 <link rel="manifest" href="/manifest.json" />
 <link rel="icon" href="/favicon.ico" />
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet" />
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="/css/style.css" />
-<style>
-.cn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
-.cn-card{background:#fff;border:3px solid #eee;border-radius:22px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:44px;transition:transform .15s,border-color .15s;box-shadow:0 4px 12px rgba(0,0,0,.06)}
-.cn-card:active{transform:scale(.95)}
-.cn-card b{font-size:1.4rem}.cn-card small{color:#888}
-.cn-card.ok{border-color:#22c55e;background:#ecfdf3}.cn-card.no{border-color:#ef4444;animation:cnShake .3s}
-.cn-emo{font-size:3rem;line-height:1.1}
-.cn-dot{width:64px;height:64px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:1.8rem;border:3px solid #ddd}
-.cn-hide{color:#fff;font-weight:900}
-.cn-lang{display:flex;gap:8px;justify-content:center;margin:10px 0}
-.cn-lang button{padding:8px 18px;border-radius:999px;border:2px solid #ddd;background:#fff;font-weight:700;min-height:44px}
-.cn-lang button.active{background:#6C5CE7;color:#fff;border-color:#6C5CE7}
-.cn-sec{background:#fff8ee;border-radius:24px;padding:16px;margin-top:18px}
-.cn-sec h3{font-weight:900;font-size:1.2rem;margin-bottom:10px;text-align:center}
-#cn-q{text-align:center;font-size:1.5rem;font-weight:900;margin-bottom:12px}
-.cn-say{min-width:44px;min-height:44px}
-#cn-opts{grid-template-columns:repeat(4,1fr)}
-.cn-mixrow{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#fff;border-radius:18px;padding:8px;margin:6px 0;font-size:1.6rem;font-weight:900}
-@keyframes cnShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-@media(max-width:520px){#cn-opts{grid-template-columns:repeat(2,1fr)}}
-</style>
+<link rel="stylesheet" href="/css/explore.css" />
 </head>
 <body>
 <div id="nav-root"></div>
-<div class="container">
-  <h1 class="text-2xl font-bold text-center my-3">🔍 اكتشف العالم</h1>
-  <div class="tabs" id="cn-tabs"></div>
-  <div class="cn-lang"><button class="active" data-lang="ar">عربي</button><button data-lang="en">English</button></div>
-  <div class="cn-sec"><h3>📚 <span>تعلّم: اضغط البطاقة لتسمع</span></h3><div id="cn-learn" class="cn-grid"></div></div>
-  <div class="cn-sec"><h3>🎯 <span>لعبة: أين هو؟</span></h3><div id="cn-q"></div><div id="cn-opts" class="cn-grid"></div></div>
-  <div class="cn-sec" id="cn-mix"></div>
-</div>
+<main class="cn-page">
+  <h1>🔍 <span>اكتشف العالم</span></h1>
+  <div class="tabs" id="cn-tabs" role="tablist" aria-label="الأركان"></div>
+  <div class="cn-toolbar">
+    <div class="tabs" id="cn-modes" role="tablist" aria-label="النشاط">
+      <button class="tab active" data-mode="learn" role="tab" aria-selected="true">📚 <span>تعلّم</span></button>
+      <button class="tab" data-mode="quiz" role="tab" aria-selected="false">🎯 <span>العب</span></button>
+      <button class="tab" data-mode="mix" role="tab" aria-selected="false" hidden>🧪 <span>خلط الألوان</span></button>
+    </div>
+    <div class="cn-lang" role="group" aria-label="لغة الدرس" data-no-i18n><button class="active" data-lang="ar" aria-pressed="true">عربي</button><button data-lang="en" aria-pressed="false">English</button></div>
+  </div>
+  <section class="cn-panel" id="cn-learn-panel"><div id="cn-learn" class="cn-grid"></div></section>
+  <section class="cn-panel" id="cn-quiz-panel" hidden>
+    <div id="cn-q"></div><div id="cn-opts" class="cn-grid"></div>
+    <div id="cn-feedback" role="status" aria-live="polite" data-no-i18n></div>
+    <div class="cn-next"><button class="cn-command" id="cn-next" disabled>السؤال التالي</button></div>
+  </section>
+  <section class="cn-panel" id="cn-mix-panel" hidden><div id="cn-mix" class="cn-mixture"></div></section>
+</main>
 <div id="footer-root"></div>
 <script src="/js/layout.js"></script>
 <script src="/js/i18n.js"></script>

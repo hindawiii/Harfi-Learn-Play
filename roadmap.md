@@ -10,4 +10,5 @@
 - [ ] Stage 5 review: native-speaker review of word bank wording and pictures (needs user).- [x] Studio step 1: 339-sticker library (12 categories, public/js/sticker-library.js), on-canvas resize/rotate/delete handles, two-finger pinch, sticker strip for switching, tool preview under finger.
 - [x] Studio step 2a: fit-to-screen layout (canvas pinned, tools beside it on desktop, scrollable panel on phone).
 - [x] Studio step 2b-1: 65 OpenMoji cartoon line drawings (local, CC BY-SA).
-- [ ] Studio step 2b-2: new corners (feelings, directions, colors), new stories, file splitting.
+- [x] Studio step 2b-2: bilingual discovery corners (12 feelings, 14 directions, 12 colors, picture-choice games and four color mixes); desktop/mobile and simulated-speech tests passed.
+- [ ] Next stage: new stories and remaining large-file splitting (awaits explicit permission).

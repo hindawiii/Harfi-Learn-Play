@@ -1,0 +1,35 @@
+/* Shared Harfi roles; color swatches represent the lesson, not the UI theme. */
+:root{--cn-border:#dce4e6;--cn-muted:#607075;--cn-panel:#f3faf9;--cn-good:#187444;--cn-bad:#b93636;--cn-red:#e53935;--cn-blue:#1e88e5;--cn-yellow:#fdd835;--cn-green:#43a047;--cn-orange:#fb8c00;--cn-purple:#8e24aa;--cn-pink:#ec407a;--cn-brown:#6d4c41;--cn-black:#212121;--cn-white:#fff;--cn-gray:#9e9e9e;--cn-gold:#ffd700}
+.cn-page{max-width:960px;margin:auto;padding:16px;letter-spacing:0}
+.cn-page h1{font-size:28px;font-weight:900;text-align:center;margin:10px 0}
+.cn-toolbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px;border-bottom:1px solid var(--cn-border);padding-bottom:12px}
+.cn-page .tabs{padding:12px 0;gap:4px}
+.cn-page .tab{min-height:44px;padding:10px 16px;color:var(--text-dark)}
+.cn-page .tab.active{color:var(--text-light)}
+.cn-lang{display:flex;gap:4px}
+.cn-lang button{min-height:44px;background:var(--card-bg);border:1px solid var(--cn-border);border-radius:8px;padding:8px 14px;color:var(--text-dark);font-weight:700}
+.cn-lang button.active{border-color:var(--text-dark);box-shadow:inset 0 -3px var(--secondary)}
+.cn-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:12px 0}
+.cn-card{background:var(--card-bg);color:var(--text-dark);border:2px solid var(--cn-border);border-radius:8px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:148px;cursor:pointer;box-shadow:var(--card-shadow);transition:transform .15s}
+.cn-card:hover{transform:translateY(-2px)}
+.cn-card:active{transform:scale(.97)}
+.cn-card b{font-size:22px;line-height:1.4;overflow-wrap:anywhere}.cn-card small{font-size:16px;color:var(--cn-muted)}
+.cn-card.ok{border-color:var(--cn-good)}.cn-card.no{border-color:var(--cn-bad)}
+.cn-emo{font-size:48px;line-height:1.2;min-height:58px}
+.cn-dot{width:64px;height:64px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:28px;border:2px solid var(--cn-border);flex-shrink:0;background:var(--swatch,var(--cn-panel))}
+.cn-red{--swatch:var(--cn-red)}.cn-blue{--swatch:var(--cn-blue)}.cn-yellow{--swatch:var(--cn-yellow)}.cn-green{--swatch:var(--cn-green)}.cn-orange{--swatch:var(--cn-orange)}.cn-purple{--swatch:var(--cn-purple)}.cn-pink{--swatch:var(--cn-pink)}.cn-brown{--swatch:var(--cn-brown)}.cn-black{--swatch:var(--cn-black)}.cn-white{--swatch:var(--cn-white)}.cn-gray{--swatch:var(--cn-gray)}.cn-gold{--swatch:var(--cn-gold)}
+.cn-hide{background:var(--cn-panel);color:var(--text-dark);font-weight:900}
+.cn-panel{padding:12px 0;margin-bottom:20px}
+.cn-panel[hidden]{display:none}
+#cn-q{display:flex;justify-content:center;align-items:center;gap:12px;font-size:24px;font-weight:900;min-height:68px;flex-wrap:wrap;text-align:center}
+.cn-command{min-height:44px;min-width:44px;border:1px solid var(--cn-border);border-radius:8px;background:var(--card-bg);color:var(--text-dark);padding:8px 16px;font-weight:700;cursor:pointer}
+.cn-command:disabled{opacity:.5;cursor:default}
+#cn-feedback{min-height:32px;text-align:center;font-size:20px;font-weight:700}
+.cn-next{text-align:center;margin-top:12px}
+.cn-mixrow{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;background:var(--card-bg);color:var(--text-dark);border:1px solid var(--cn-border);border-radius:8px;padding:16px 8px;margin:10px 0;font-size:24px;font-weight:900}
+.cn-mixture{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cn-mixresult{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;min-height:44px;text-align:center;font-size:18px;font-weight:700}
+button:focus-visible{outline:3px solid var(--secondary);outline-offset:3px}
+@media(max-width:600px){.cn-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cn-card{min-height:128px;padding:12px 4px}.cn-card b{font-size:20px}.cn-mixture{grid-template-columns:1fr}.cn-toolbar{gap:4px}.cn-page .tab{padding:10px 12px}.cn-emo{font-size:40px}.cn-card small{font-size:14px}#cn-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.cn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.cn-card{transition:none;animation:none!important}}

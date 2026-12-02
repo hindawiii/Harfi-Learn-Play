@@ -15,6 +15,10 @@
   const LETTER = { 'ألف': 'Alif', 'باء': 'Baa', 'تاء': 'Taa', 'ثاء': 'Thaa', 'جيم': 'Jeem', 'حاء': 'Haa', 'خاء': 'Khaa', 'دال': 'Daal', 'ذال': 'Thaal', 'راء': 'Raa', 'زاي': 'Zay', 'سين': 'Seen', 'شين': 'Sheen', 'صاد': 'Saad', 'ضاد': 'Daad', 'طاء': 'Taa (heavy)', 'ظاء': 'Dhaa', 'عين': 'Ain', 'غين': 'Ghain', 'فاء': 'Faa', 'قاف': 'Qaaf', 'كاف': 'Kaaf', 'لام': 'Laam', 'ميم': 'Meem', 'نون': 'Noon', 'هاء': 'Haa (soft)', 'واو': 'Waaw', 'ياء': 'Yaa' };
 
   const AR_EN = {
+    'اكتشف العالم': 'Explore the world', 'المشاعر': 'Feelings', 'الاتجاهات': 'Directions', 'الألوان': 'Colors',
+    'الأركان': 'Corners', 'النشاط': 'Activity', 'لغة الدرس': 'Lesson language', 'تعلّم': 'Learn',
+    'خلط الألوان': 'Color mixing', 'السؤال التالي': 'Next question', 'استمع': 'Listen',
+    'اكتشف: المشاعر والاتجاهات والألوان': 'Explore: feelings, directions and colors',
     'حرفي': 'Harfi', '📚 حرفي': '📚 Harfi', 'حرفي Pro': 'Harfi Pro', 'العربية': 'Arabic', '🇸🇦 العربية': '🇸🇦 Arabic', 'الدول': 'Countries', 'القصص': 'Stories', 'الحساب': 'Math', 'التلوين': 'Coloring', 'العب': 'Play', 'الأهل': 'Parents', 'المزيد': 'More', 'كل الأقسام': 'All sections',
     'عالمٌ من الحروف والقصص': 'A world of letters and stories',
     'حروف عربية بالتشكيل والأغاني، حروف إنجليزية، حساب وجداول ضرب، 22 دولة عربية بأناشيدها، قصص، تلوين ورسم وألعاب — كل ذلك في مكانٍ واحد.': 'Arabic letters with vowel marks and songs, English letters, math and times tables, 22 Arab countries with their anthems, stories, coloring, drawing and games — all in one place.',

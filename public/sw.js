@@ -1,5 +1,5 @@
 /* حرفي - خدمة العمل بدون إنترنت */
-const VERSION = 'harfi-v10';
+const VERSION = 'harfi-v11';
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 
@@ -11,7 +11,7 @@ const PRECACHE_URLS = [
   '/country.html',
   '/stories.html',
   '/play.html',
-  '/math.html', '/explore.html', '/js/corners-data.js', '/js/corners.js',
+  '/math.html', '/explore.html', '/js/corners-data.js', '/js/corners.js', '/css/explore.css',
   '/coloring.html',
   '/parent-report.html',
   '/pro.html',
