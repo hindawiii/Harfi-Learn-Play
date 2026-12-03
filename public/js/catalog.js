@@ -46,12 +46,7 @@ window.HARFI_CATALOG = {
       ar: 'تقرير الأهل', en: 'Parent Report',
       dAr: 'تابع تقدّم طفلك ونقاطه', dEn: 'Track your child’s progress and points',
       cta: ['شاهد', 'View'],
-      corners: [['النقاط', 'Points'], ['التقدم الأسبوعي', 'Weekly progress']] },
-    { id: 'pro', href: '/pro.html', ico: '💎', color: '#A16207', tint: '#FFF4CC', pro: true,
-      ar: 'حرفي Pro', en: 'Harfi Pro',
-      dAr: 'ميزات إضافية للعائلات', dEn: 'Extra features for families',
-      cta: ['اعرف المزيد', 'Learn more'],
-      corners: [['قريباً', 'Coming soon']] }
+      corners: [['النقاط', 'Points'], ['التقدم الأسبوعي', 'Weekly progress']] }
   ],
   stats: [
     { n: 28, ar: 'حرفاً عربياً', en: 'Arabic letters' },

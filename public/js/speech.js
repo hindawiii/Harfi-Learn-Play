@@ -175,23 +175,13 @@ const SpeechSystem = {
       return this._session === session;
     } finally { this._finish(session); }
   },
-  showFallbackMessage() {
-    alert('❌ متصفحك لا يدعم النطق الصوتي\n\nاستخدم Chrome أو Safari');
-  },
+  showFallbackMessage() {},
 };
 function checkArabicVoice() {
   const voice = SpeechSystem.getVoice(currentLang());
-  if (!voice) showVoiceWarning();
   return voice;
 }
-function showVoiceWarning() {
-  if (document.querySelector('.voice-warning')) return;
-  const warning = document.createElement('div');
-  warning.className = 'voice-warning';
-  warning.textContent = '⚠️ لتفعيل النطق: ثبّت صوتاً مناسباً من إعدادات النطق في جهازك، أو استخدم Chrome / Safari';
-  document.body.appendChild(warning);
-  setTimeout(() => warning.remove(), 6000);
-}
+function showVoiceWarning() {}
 function showSpeakingIndicator() {}
 function hideSpeakingIndicator() { document.getElementById('speaking-indicator')?.remove(); }
 function currentLang() { return window.HARFI_LANG === 'en' ? 'en-US' : 'ar-SA'; }

@@ -19,7 +19,6 @@
     { href: '/coloring.html',      icon: '🎨', ar: 'التلوين',     en: 'Coloring' },
     { href: '/play.html',          icon: '🎮', ar: 'العب',        en: 'Play' },
     { href: '/parent-report.html', icon: '👨‍👩‍👧', ar: 'الأهل',   en: 'Parents' },
-    { href: '/pro.html',           icon: '💎', ar: 'Pro',         en: 'Pro' },
   ];
 
   const brand = isEn ? 'Harfi' : 'حرفي';
