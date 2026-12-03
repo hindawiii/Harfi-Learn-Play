@@ -1,7 +1,9 @@
 /** Lesson data stays independent of interface language. Speech and cancellation use SpeechSystem. */
 (function () {
   const D = window.HARFI_CORNERS;
-  let corner = 'feelings', lang = window.HARFI_UI_LANG === 'en' ? 'en' : 'ar', mode = 'learn', target = null, answered = false;
+  const root = document.querySelector('[data-lesson-lang]');
+  const fixed = root ? root.dataset.lessonLang : null;
+  let corner = 'feelings', lang = fixed || (window.HARFI_UI_LANG === 'en' ? 'en' : 'ar'), mode = 'learn', target = null, answered = false;
   const $ = s => document.querySelector(s);
   const stop = () => { if (typeof SpeechSystem !== 'undefined') SpeechSystem.stop(); };
   const say = (t, el) => { if (typeof SpeechSystem !== 'undefined') SpeechSystem.speak(t, .85, lang === 'ar' ? 'ar-SA' : 'en-US', el); };
@@ -13,7 +15,9 @@
     return out;
   };
   function tabs() {
-    $('#cn-tabs').innerHTML = Object.keys(D).map(k => `<button class="tab ${k === corner ? 'active' : ''}" role="tab" aria-selected="${k === corner}" data-k="${k}">${D[k].ico} <span>${D[k].ar}</span></button>`).join('');
+    $('#cn-tabs').hidden = !!fixed;
+    document.querySelectorAll('.cn-lang').forEach(el => { el.hidden = !!fixed; });
+    $('#cn-tabs').innerHTML = Object.keys(D).map(k => `<button class="tab ${k === corner ? 'active' : ''}" role="tab" aria-selected="${k === corner}" data-k="${k}">${D[k].ico} <span>${lang === 'en' ? D[k].en : D[k].ar}</span></button>`).join('');
     $('#cn-tabs').querySelectorAll('button').forEach(b => b.onclick = () => { corner = b.dataset.k; if (corner !== 'colors' && mode === 'mix') mode = 'learn'; render(); });
     document.querySelectorAll('[data-mode]').forEach(b => {
       b.hidden = b.dataset.mode === 'mix' && corner !== 'colors';
@@ -70,5 +74,6 @@
   document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { lang = b.dataset.lang; render(); });
   document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; render(); });
   $('#cn-next').onclick = () => { stop(); quiz(); };
+  window.HarfiCorners = { show(k) { if (!D[k]) return; corner = k; if (k !== 'colors' && mode === 'mix') mode = 'learn'; render(); } };
   render();
 })();

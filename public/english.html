@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="/css/style.css" />
+<link rel="stylesheet" href="/css/explore.css" />
 <style>
   body { font-family: 'Fredoka', 'Tajawal', sans-serif; }
 </style>
@@ -32,6 +33,9 @@
     <button class="tab" data-target="tab-sentences">Sentences</button>
     <button class="tab" data-target="tab-family">👨‍👩‍👧‍👦 Family</button>
     <button class="tab" data-target="tab-songs">🎵 Letter Songs</button>
+    <button class="tab" data-target="tab-discover" data-corner="feelings">😊 Feelings</button>
+    <button class="tab" data-target="tab-discover" data-corner="directions">🧭 Directions</button>
+    <button class="tab" data-target="tab-discover" data-corner="colors">🌈 Colors</button>
   </div>
 
   <div id="tab-letters" class="tab-content active">
@@ -50,6 +54,25 @@
     <div id="family-container"></div>
   </div>
 
+
+  <div id="tab-discover" class="tab-content cn-page" data-lesson-lang="en" data-no-i18n>
+    <div class="tabs" id="cn-tabs" role="tablist" hidden></div>
+    <div class="cn-toolbar">
+      <div class="tabs" id="cn-modes" role="tablist">
+        <button class="tab active" data-mode="learn" role="tab" aria-selected="true">📚 <span>Learn</span></button>
+        <button class="tab" data-mode="quiz" role="tab" aria-selected="false">🎯 <span>Play</span></button>
+        <button class="tab" data-mode="mix" role="tab" aria-selected="false" hidden>🧪 <span>Mix colors</span></button>
+      </div>
+    </div>
+    <section class="cn-panel" id="cn-learn-panel"><div id="cn-learn" class="cn-grid"></div></section>
+    <section class="cn-panel" id="cn-quiz-panel" hidden>
+      <div id="cn-q"></div><div id="cn-opts" class="cn-grid"></div>
+      <div id="cn-feedback" role="status" aria-live="polite"></div>
+      <div class="cn-next"><button class="cn-command" id="cn-next" disabled>Next question</button></div>
+    </section>
+    <section class="cn-panel" id="cn-mix-panel" hidden><div id="cn-mix" class="cn-mixture"></div></section>
+  </div>
+
   <div id="tab-songs" class="tab-content">
     <p class="text-center text-gray-700 mb-4">Tap any card to hear the song 🎧</p>
     <div id="songs-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
@@ -64,6 +87,8 @@
 <script src="/js/speech.js"></script>
 <script src="/js/app.js"></script>
 <script src="/js/songs.js"></script>
+<script src="/js/corners-data.js"></script>
+<script src="/js/corners.js"></script>
 
 </body>
 </html>

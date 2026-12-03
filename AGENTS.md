@@ -15,4 +15,4 @@
 - The drawing corner keeps strokes and stickers as separate items in public/js/draw-engine.js and flattens only on export, so undo, restore-original and sticker editing stay possible.
 - Interface translation lives in public/js/i18n.js (prepared dictionary + patterns, applied via MutationObserver); lesson content is excluded by selector and keeps its own direction, so interface language never changes what is taught or spoken.
 - Landing page renders sections, stats and testimonials from public/js/catalog.js via public/js/landing.js; edit the catalog, not the HTML, so the landing stays in sync with the app.
-- Discovery corners separate bilingual lesson data, interactions and styling into corners-data.js, corners.js and explore.css; lesson language is independent of interface language and question transitions are explicit to avoid stale timers.
+- Discovery corners (feelings, directions, colors) live as tabs inside arabic.html and english.html; corners.js reads the lesson language from data-lesson-lang on its container, so each learning section teaches in its own language with no toggle. Data stays in corners-data.js.

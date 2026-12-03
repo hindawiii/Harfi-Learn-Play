@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="/css/style.css" />
+<link rel="stylesheet" href="/css/explore.css" />
 </head>
 <body>
 
@@ -30,6 +31,9 @@
     <button class="tab" data-target="tab-family">👨‍👩‍👧‍👦 العائلة</button>
     <button class="tab" data-target="tab-tashkeel">✏️ التشكيل</button>
     <button class="tab" data-target="tab-songs">🎵 أغاني الحروف</button>
+    <button class="tab" data-target="tab-discover" data-corner="feelings">😊 المشاعر</button>
+    <button class="tab" data-target="tab-discover" data-corner="directions">🧭 الاتجاهات</button>
+    <button class="tab" data-target="tab-discover" data-corner="colors">🌈 الألوان</button>
 
   </div>
 
@@ -57,6 +61,25 @@
     <div id="family-container"></div>
   </div>
 
+
+  <div id="tab-discover" class="tab-content cn-page" data-lesson-lang="ar" data-no-i18n>
+    <div class="tabs" id="cn-tabs" role="tablist" hidden></div>
+    <div class="cn-toolbar">
+      <div class="tabs" id="cn-modes" role="tablist">
+        <button class="tab active" data-mode="learn" role="tab" aria-selected="true">📚 <span>تعلّم</span></button>
+        <button class="tab" data-mode="quiz" role="tab" aria-selected="false">🎯 <span>العب</span></button>
+        <button class="tab" data-mode="mix" role="tab" aria-selected="false" hidden>🧪 <span>خلط الألوان</span></button>
+      </div>
+    </div>
+    <section class="cn-panel" id="cn-learn-panel"><div id="cn-learn" class="cn-grid"></div></section>
+    <section class="cn-panel" id="cn-quiz-panel" hidden>
+      <div id="cn-q"></div><div id="cn-opts" class="cn-grid"></div>
+      <div id="cn-feedback" role="status" aria-live="polite"></div>
+      <div class="cn-next"><button class="cn-command" id="cn-next" disabled>السؤال التالي</button></div>
+    </section>
+    <section class="cn-panel" id="cn-mix-panel" hidden><div id="cn-mix" class="cn-mixture"></div></section>
+  </div>
+
   <div id="tab-songs" class="tab-content">
     <p class="text-center text-gray-700 mb-4">اضغط على أي بطاقة لسماع النشيد 🎧</p>
 
@@ -72,5 +95,7 @@
 <script src="/js/app.js"></script>
 <script src="/js/tashkeel.js"></script>
 <script src="/js/songs.js"></script>
+<script src="/js/corners-data.js"></script>
+<script src="/js/corners.js"></script>
 </body>
 </html>

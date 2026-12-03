@@ -12,5 +12,5 @@
 - [x] Studio step 2b-1: 65 OpenMoji cartoon line drawings (local, CC BY-SA).
 - [x] Studio step 2b-2: bilingual discovery corners (12 feelings, 14 directions, 12 colors, picture-choice games and four color mixes); desktop/mobile and simulated-speech tests passed.
 - [x] Phase 1: Pro removed, sound-activation notice removed.
-- [ ] Phase 2: move feelings/directions/colors corners into Arabic and English (awaits permission).
+- [x] Phase 2: feelings/directions/colors moved into Arabic and English sections; explore page removed.
 - [ ] Phases 3-6: UI polish, creative studio, info pages/footer, stories + file split (await permission).

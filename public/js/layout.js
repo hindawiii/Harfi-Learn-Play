@@ -15,7 +15,6 @@
     { href: '/stories.html',       icon: '🌙', ar: 'القصص',      en: 'Stories' },
     
     { href: '/math.html',          icon: '🔢', ar: 'الحساب',     en: 'Math' },
-    { href: '/explore.html',       icon: '🔍', ar: 'اكتشف',      en: 'Explore' },
     { href: '/coloring.html',      icon: '🎨', ar: 'التلوين',     en: 'Coloring' },
     { href: '/play.html',          icon: '🎮', ar: 'العب',        en: 'Play' },
     { href: '/parent-report.html', icon: '👨‍👩‍👧', ar: 'الأهل',   en: 'Parents' },

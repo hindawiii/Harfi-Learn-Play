@@ -273,7 +273,7 @@ const App = {
   },
 
   setupTabs() {
-    const tabs = document.querySelectorAll('.tab');
+    const tabs = document.querySelectorAll('.tab[data-target]');
     const contents = document.querySelectorAll('.tab-content');
     tabs.forEach(tab => {
       tab.addEventListener('click', () => {
@@ -282,6 +282,7 @@ const App = {
         tab.classList.add('active');
         const target = document.getElementById(tab.dataset.target);
         if (target) target.classList.add('active');
+        if (tab.dataset.corner && window.HarfiCorners) window.HarfiCorners.show(tab.dataset.corner);
       });
     });
   },
