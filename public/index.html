@@ -44,7 +44,12 @@
   .feat .tag { display: inline-block; margin-top: 12px; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #F3F4F6; color: #374151; }
 
   .sec-title { font-size: clamp(26px, 5vw, 38px); font-weight: 900; color: #2D3436; margin-bottom: 6px; }
-  .sec-sub { color: #6B7280; font-size: 16px; }
+  .sec-sub { color: #4B5563; font-size: 16px; line-height: 1.7; max-width: 60ch; margin-inline: auto; }
+  main > section, body > section { scroll-margin-top: 80px; }
+  section.tight { padding-block: clamp(48px, 8vw, 88px); }
+  section.tight .text-center.mb-2 { margin-bottom: clamp(20px, 4vw, 32px) !important; }
+  .sec-title { line-height: 1.25; letter-spacing: 0; }
+  p { line-height: 1.7; }
 
   /* Stats */
   .stats-card { background: #fff; border-radius: 28px; padding: 22px; box-shadow: 0 6px 24px rgba(0,0,0,.05); }
@@ -188,7 +193,7 @@
 </section>
 
 <!-- STATS (from catalog) -->
-<section class="max-w-5xl mx-auto px-4 py-6">
+<section class="max-w-5xl mx-auto px-4 pt-6 pb-10">
   <div class="stats-card grid grid-cols-2 md:grid-cols-4 gap-4" id="stats-grid"></div>
 </section>
 

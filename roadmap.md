@@ -13,4 +13,5 @@
 - [x] Studio step 2b-2: bilingual discovery corners (12 feelings, 14 directions, 12 colors, picture-choice games and four color mixes); desktop/mobile and simulated-speech tests passed.
 - [x] Phase 1: Pro removed, sound-activation notice removed.
 - [x] Phase 2: feelings/directions/colors moved into Arabic and English sections; explore page removed.
-- [ ] Phases 3-6: UI polish, creative studio, info pages/footer, stories + file split (await permission).
+- [x] Phase 3: landing spacing/typography, settings bottom sheet, smaller game buttons.
+- [ ] Phases 4-6: creative studio, info pages/footer, stories + file split (await permission).

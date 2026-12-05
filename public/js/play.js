@@ -80,19 +80,19 @@ function renderMatch() {
   document.getElementById('game').innerHTML = `
     <div class="text-center mb-6">
       <div class="text-sm text-gray-600 mb-1">ما هو الحرف الأول من كلمة:</div>
-      <button onclick="speak('${current.w}',1,'ar-SA')" class="text-6xl md:text-7xl font-black text-[#FF6B6B] hover:scale-105 transition-transform">
+      <button onclick="speak('${current.w}',1,'ar-SA')" class="text-4xl md:text-5xl font-black text-[#FF6B6B] hover:scale-105 transition-transform">
         ${current.w} 🔊
       </button>
     </div>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
       ${shuffled.map(l => `
         <button onclick="answer('${l}', this)"
-          class="opt bg-white hover:bg-[#FFE66D] active:scale-95 transition-all rounded-2xl p-6 text-5xl font-black text-gray-800 shadow-lg border-4 border-transparent">
+          class="opt bg-white hover:bg-[#FFE66D] active:scale-95 transition-all rounded-2xl min-h-[64px] px-3 py-2 text-3xl md:text-4xl font-black text-gray-800 shadow-lg border-4 border-transparent">
           ${l}
         </button>
       `).join('')}
     </div>
-    <div id="feedback" class="text-center mt-6 text-2xl font-black min-h-[40px]"></div>
+    <div id="feedback" class="text-center mt-4 text-xl font-black min-h-[32px]"></div>
   `;
 }
 
@@ -216,12 +216,12 @@ function renderPicture() {
   document.getElementById('game').innerHTML = `
     <div class="text-center mb-6">
       <div class="text-sm text-gray-600 mb-1">أين صورة:</div>
-      <button onclick="speak('${current.w}',1,'ar-SA')" class="text-5xl md:text-6xl font-black text-[#FF6B6B]" data-no-i18n>${current.w} 🔊</button>
+      <button onclick="speak('${current.w}',1,'ar-SA')" class="text-3xl md:text-4xl font-black text-[#FF6B6B]" data-no-i18n>${current.w} 🔊</button>
     </div>
     <div class="grid grid-cols-2 gap-3 max-w-sm mx-auto">
-      ${opts.map(o => `<button onclick="answerPicture(this, ${o === current})" class="opt bg-white rounded-2xl p-5 text-6xl shadow-lg border-4 border-transparent active:scale-95" data-ok="${o === current}">${o.e}</button>`).join('')}
+      ${opts.map(o => `<button onclick="answerPicture(this, ${o === current})" class="opt bg-white rounded-2xl min-h-[72px] p-2 text-4xl md:text-5xl shadow-lg border-4 border-transparent active:scale-95" data-ok="${o === current}">${o.e}</button>`).join('')}
     </div>
-    <div id="feedback" class="text-center mt-6 text-2xl font-black min-h-[40px]"></div>`;
+    <div id="feedback" class="text-center mt-4 text-xl font-black min-h-[32px]"></div>`;
 }
 function answerPicture(btn, ok) {
   clearTimeout(speechTimer);
@@ -244,7 +244,7 @@ function renderMemory() {
     <div class="grid grid-cols-4 gap-2 max-w-md mx-auto" dir="rtl">
       ${cards.map(c => `<button class="mem-card h-20 md:h-24 rounded-2xl bg-[#4ECDC4] text-white shadow-lg font-black ${c.word ? 'text-lg' : 'text-4xl'}" data-i="${c.i}" data-t="${c.t}" data-no-i18n onclick="flipMem(this)">❓</button>`).join('')}
     </div>
-    <div id="feedback" class="text-center mt-6 text-2xl font-black min-h-[40px]"></div>`;
+    <div id="feedback" class="text-center mt-4 text-xl font-black min-h-[32px]"></div>`;
 }
 function flipMem(btn) {
   if (memOpen.length >= 2 || btn.dataset.open) return;

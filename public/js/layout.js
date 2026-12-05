@@ -189,10 +189,21 @@
   .harfi-a11y-btn:hover { background:#FF5252; transform: scale(1.05); }
   .harfi-lang-btn { height: 42px; padding: 0 14px; border-radius: 999px; background:#fff; border:2px solid #FF6B6B; color:#FF6B6B; font-family:'Tajawal',sans-serif; font-weight:900; font-size:14px; cursor:pointer; display:flex; align-items:center; gap:6px; transition: all .2s; }
   .harfi-lang-btn:hover { background:#FF6B6B; color:#fff; }
-  .harfi-a11y-panel { position: fixed; top: 74px; inset-inline-end: 16px; z-index: 60; width: 300px; max-width: calc(100vw - 32px); background:#fff; border-radius:20px; box-shadow:0 20px 50px rgba(0,0,0,.2); padding: 20px; display:none; }
+  .harfi-a11y-backdrop { position:fixed; inset:0; z-index:1190; background:rgba(15,23,42,.45); opacity:0; pointer-events:none; transition:opacity .25s; }
+  .harfi-a11y-backdrop.open { opacity:1; pointer-events:auto; }
+  .harfi-a11y-panel { position: fixed; z-index: 1200; inset-inline:0; bottom:0; margin:0 auto; width:100%; max-width:440px; max-height:85vh; overflow:auto; background:#fff; border-radius:24px 24px 0 0; box-shadow:0 -12px 40px rgba(0,0,0,.18); padding: 10px 20px calc(20px + env(safe-area-inset-bottom)); transform:translateY(105%); visibility:hidden; transition:transform .3s cubic-bezier(.2,.8,.2,1), visibility .3s; }
+  @media (min-width:768px){ .harfi-a11y-panel { bottom:auto; top:50%; border-radius:24px; transform:translateY(-40%) scale(.96); opacity:0; transition:transform .25s, opacity .25s, visibility .25s; } .harfi-a11y-panel.open { transform:translateY(-50%) scale(1); opacity:1; } .harfi-a11y-grip{display:none} }
+  .harfi-a11y-grip { width:40px; height:5px; border-radius:999px; background:#D1D5DB; margin:0 auto 12px; }
+  .harfi-a11y-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+  .harfi-a11y-head h3 { margin:0 !important; }
+  .harfi-a11y-close { width:40px; height:40px; border-radius:50%; border:none; background:#F3F4F6; font-size:18px; cursor:pointer; color:#374151; }
+  .harfi-a11y-item .opts { background:#F3F4F6; padding:4px; border-radius:14px; }
+  body.harfi-dark .harfi-a11y-item .opts { background:#334155; }
+  .harfi-a11y-item .opts button { border:none !important; background:transparent !important; min-height:40px; }
+  .harfi-a11y-item .opts button.active { background:#fff !important; color:#E2474B !important; box-shadow:0 2px 8px rgba(0,0,0,.12); }
   body.harfi-dark .harfi-a11y-panel { background:#1E293B; color:#F1F5F9; }
   body.harfi-dark .harfi-lang-btn { background:#1E293B; }
-  .harfi-a11y-panel.open { display: block; }
+  .harfi-a11y-panel.open { transform:translateY(0); visibility:visible; }
   .harfi-a11y-panel h3 { font-size:18px; font-weight:900; margin-bottom:14px; color:#2D3436; }
   .harfi-a11y-item { margin-bottom: 14px; }
   .harfi-a11y-item label { display:block; font-size:14px; font-weight:700; color:#374151; margin-bottom:6px; }
@@ -226,8 +237,8 @@
   function buildA11yPanel() {
     const s = Object.assign({ fontSize:'normal', contrast:'normal', motion:'full', sound:'on' }, loadSettings());
     const L = isEn
-      ? { title:'Accessibility', size:'Text size', small:'Small', normal:'Normal', large:'Large', xlarge:'XL', contrast:'Contrast', hi:'High', dark:'Dark', motion:'Motion', full:'Full', reduced:'Reduced', none:'None', sound:'Sound', on:'On', off:'Muted', aria:'Accessibility settings' }
-      : { title:'إعدادات الوصول', size:'حجم النص', small:'صغير', normal:'عادي', large:'كبير', xlarge:'كبير جداً', contrast:'التباين', hi:'عالي', dark:'داكن', motion:'الحركة', full:'كاملة', reduced:'مخفضة', none:'بدون', sound:'الصوت', on:'مفعل', off:'مكتوم', aria:'إعدادات الوصول' };
+      ? { title:'Accessibility', size:'Text size', small:'Small', normal:'Normal', large:'Large', xlarge:'XL', contrast:'Contrast', hi:'High', dark:'Dark', motion:'Motion', full:'Full', reduced:'Reduced', none:'None', sound:'Sound', on:'On', off:'Muted', close:'Close', aria:'Accessibility settings' }
+      : { title:'إعدادات الوصول', size:'حجم النص', small:'صغير', normal:'عادي', large:'كبير', xlarge:'كبير جداً', contrast:'التباين', hi:'عالي', dark:'داكن', motion:'الحركة', full:'كاملة', reduced:'مخفضة', none:'بدون', sound:'الصوت', on:'مفعل', off:'مكتوم', close:'إغلاق', aria:'إعدادات الوصول' };
 
     const btn = document.createElement('button');
     btn.className = 'harfi-a11y-btn'; btn.setAttribute('aria-label', L.aria); btn.innerHTML = '⚙️';
@@ -235,7 +246,8 @@
     const panel = document.createElement('div');
     panel.className = 'harfi-a11y-panel';
     panel.innerHTML = `
-      <h3>⚙️ ${L.title}</h3>
+      <div class="harfi-a11y-grip" aria-hidden="true"></div>
+      <div class="harfi-a11y-head"><h3>⚙️ ${L.title}</h3><button class="harfi-a11y-close" aria-label="${L.close}">✕</button></div>
       <div class="harfi-a11y-item"><label>🔤 ${L.size}</label><div class="opts" data-group="fontSize">
         <button data-v="small">${L.small}</button><button data-v="normal">${L.normal}</button><button data-v="large">${L.large}</button><button data-v="xlarge">${L.xlarge}</button>
       </div></div>
@@ -264,13 +276,20 @@
       });
     });
 
-    btn.addEventListener('click', () => panel.classList.toggle('open'));
-    document.addEventListener('click', (e) => {
-      if (!panel.contains(e.target) && !btn.contains(e.target)) panel.classList.remove('open');
-    });
+    panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-label', L.title);
+    const backdrop = document.createElement('div'); backdrop.className = 'harfi-a11y-backdrop';
+    const setOpen = (o) => { panel.classList.toggle('open', o); backdrop.classList.toggle('open', o); btn.setAttribute('aria-expanded', String(o)); if (o) panel.querySelector('.harfi-a11y-close').focus(); };
+    btn.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
+    backdrop.addEventListener('click', () => setOpen(false));
+    panel.querySelector('.harfi-a11y-close').addEventListener('click', () => { setOpen(false); btn.focus(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('open')) { setOpen(false); btn.focus(); } });
+    let y0 = null;
+    panel.addEventListener('touchstart', e => { y0 = panel.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+    panel.addEventListener('touchend', e => { if (y0 !== null && e.changedTouches[0].clientY - y0 > 80) setOpen(false); y0 = null; });
 
     const actions = document.getElementById('harfi-nav-actions') || document.body;
     actions.appendChild(btn);
+    document.body.appendChild(backdrop);
     document.body.appendChild(panel);
     applySettings(s); refreshActive();
   }
