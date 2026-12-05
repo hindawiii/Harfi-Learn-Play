@@ -19,21 +19,38 @@
 <style>
   body { font-family: 'Tajawal', sans-serif; background: linear-gradient(135deg, #FFF8E1 0%, #E8F4F8 100%); min-height: 100vh; }
 
-  /* Hero */
+  /* Hero: one open, interactive brand lockup */
   .hero { position: relative; overflow: hidden; }
-  .hero-title { font-size: 72px; font-weight: 900; color: #FF6B6B; line-height: 1; letter-spacing: -2px; }
-  @media (max-width: 640px) { .hero-title { font-size: 48px; } }
+  .hero-heading { margin: 0 0 12px; }
+  .brand-lockup { position: relative; display: inline-flex; flex-direction: column; align-items: center; padding: 0 18px; border: 0; background: transparent; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .brand-lockup:focus-visible { outline: 3px solid #FF6B6B; outline-offset: 8px; border-radius: 24px; }
+  .hero-title { display: block; font-size: 72px; font-weight: 900; line-height: 1.05; letter-spacing: -2px; color: #FF6B6B; background: linear-gradient(135deg, #FF5252, #FF8A5B 70%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 5px 0 rgba(255,255,255,.75)); transition: transform .2s ease; }
+  .brand-lockup:hover .hero-title { transform: translateY(-2px); }
+  .brand-lockup.is-cheering { animation: brandCheer .72s cubic-bezier(.2,.8,.2,1); }
+  .brand-lockup.is-cheering .arm { animation: cheerWave .34s ease-in-out 2; }
+  .brand-sparkle { position: absolute; top: 34%; color: #F5A623; font-size: 24px; opacity: 0; pointer-events: none; }
+  .brand-sparkle.one { inset-inline-start: 2px; }
+  .brand-sparkle.two { inset-inline-end: 0; top: 18%; font-size: 18px; }
+  .brand-lockup.is-cheering .brand-sparkle { animation: sparklePop .72s ease-out; }
+  @keyframes brandCheer { 0%,100%{transform:scale(1) rotate(0)} 35%{transform:scale(1.06) rotate(-1.5deg)} 65%{transform:scale(.98) rotate(1deg)} }
+  @keyframes cheerWave { 0%,100%{transform:rotate(0)} 50%{transform:rotate(-38deg)} }
+  @keyframes sparklePop { 0%{opacity:0;transform:scale(.3) translateY(12px)} 40%{opacity:1} 100%{opacity:0;transform:scale(1.35) translateY(-16px)} }
+  @media (max-width: 640px) { .hero-title { font-size: 52px; } .brand-lockup { padding-inline: 12px; } }
   .hero-blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .35; z-index: 0; }
   .blob-1 { width: 320px; height: 320px; background: #FFD93D; top: -80px; right: -80px; }
   .blob-2 { width: 380px; height: 380px; background: #4ECDC4; bottom: -120px; left: -100px; }
   .float { animation: float 4s ease-in-out infinite; }
   @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
 
-  /* Buttons */
-  .btn-primary { background: #FF6B6B; color: #fff; padding: 16px 40px; border-radius: 999px; font-weight: 900; font-size: 20px; transition: all .2s; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 8px 20px rgba(255,107,107,.35); }
-  .btn-primary:hover { background: #FF5252; transform: translateY(-2px); box-shadow: 0 12px 28px rgba(255,107,107,.45); }
-  .btn-ghost { background: #fff; color: #2D3436; padding: 16px 32px; border-radius: 999px; font-weight: 700; font-size: 18px; border: 2px solid #E5E7EB; display: inline-flex; align-items: center; gap: 8px; transition: all .2s; }
-  .btn-ghost:hover { border-color: #FF6B6B; color: #FF6B6B; }
+  /* Squircle action docks: paired actions stay together on phones */
+  .action-dock { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: min(100%, 540px); margin-inline: auto; padding: 6px; border: 1px solid rgba(255,255,255,.8); border-radius: 22px; background: rgba(255,255,255,.58); box-shadow: 0 12px 34px rgba(45,52,54,.09), inset 0 0 0 1px rgba(45,52,54,.04); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  .action-dock > a { width: 100%; min-width: 0; min-height: 54px; justify-content: center; text-align: center; white-space: nowrap; }
+  .btn-primary { background: #FF6B6B; color: #fff; padding: 14px 22px; border: 1px solid rgba(255,255,255,.24); border-radius: 16px; font-weight: 900; font-size: 18px; transition: transform .2s, background .2s, box-shadow .2s; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 7px 18px rgba(255,107,107,.28); }
+  .btn-primary:hover { background: #FF5252; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(255,107,107,.36); }
+  .btn-ghost { background: rgba(255,255,255,.8); color: #2D3436; padding: 14px 20px; border-radius: 16px; font-weight: 800; font-size: 17px; border: 1px solid #E5E7EB; display: inline-flex; align-items: center; gap: 8px; transition: transform .2s, border-color .2s, color .2s; }
+  .btn-ghost:hover { border-color: #FF6B6B; color: #E65252; transform: translateY(-2px); }
+  .hero-actions { margin-bottom: 24px; }
+  @media (max-width: 420px) { .action-dock { gap: 5px; padding: 5px; border-radius: 19px; } .action-dock > a { min-height: 50px; padding: 11px 8px; border-radius: 14px; font-size: 15px; gap: 5px; } }
 
   /* Feature cards */
   .feat { background: #fff; border-radius: 24px; padding: 28px 22px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: all .3s ease; text-decoration: none; color: inherit; display: block; border: 3px solid transparent; }
@@ -112,45 +129,57 @@
   .step p { font-size: 13px; color: #6B7280; }
   .step-num { width: 46px; height: 46px; border-radius: 50%; background: #FFD93D; color: #2D3436; font-weight: 900; font-size: 20px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
 
-  /* Testimonials */
-  .q-track { padding-top: 10px; }
-  .quote { flex: 0 0 min(320px, 84%); scroll-snap-align: center; background: #fff; border-radius: 24px; padding: 20px; box-shadow: 0 6px 18px rgba(0,0,0,.06); display: flex; flex-direction: column; gap: 10px; border: 2px solid transparent; user-select: none; }
-  .quote.active { border-color: #FFD93D; }
-  .q-top { display: flex; gap: 10px; align-items: center; }
-  .q-avatar { width: 44px; height: 44px; border-radius: 50%; background: #FFE9E9; color: #FF6B6B; font-weight: 900; font-size: 20px; display: flex; align-items: center; justify-content: center; flex: none; }
-  .q-name { font-weight: 900; color: #2D3436; }
-  .q-role { font-size: 12px; color: #6B7280; }
-  .q-new { font-size: 11px; background: #E8F8F0; color: #0B7A3B; padding: 2px 8px; border-radius: 999px; }
-  .stars { color: #FFC83D; font-size: 18px; letter-spacing: 2px; }
-  .stars .off { color: #E5E7EB; }
-  .q-text { color: #374151; flex: 1; }
-  .q-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .q-fav { font-size: 12px; font-weight: 700; background: #FFF8E1; color: #92400E; padding: 4px 10px; border-radius: 999px; }
-  .q-like { min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 2px solid #F3F4F6; font-weight: 800; color: #374151; background: #fff; }
-  .q-like.on { border-color: #FFC9C9; background: #FFF1F1; color: #E11D48; }
-  .q-summary { display: inline-flex; align-items: center; gap: 10px; background: #fff; padding: 8px 18px; border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,.05); }
-  .q-big { font-size: 26px; font-weight: 900; color: #2D3436; font-family: 'Fredoka','Tajawal',sans-serif; }
-  .rv-thanks { margin-top: 10px; font-weight: 800; color: #0B7A3B; }
+  /* Parent reviews: premium cards with gentle, pausable motion */
+  .reviews-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+  .reviews-heading { text-align: start; }
+  .reviews-heading .sec-title { margin: 0; }
+  .review-action { flex: none; text-align: center; }
+  #open-review { min-height: 46px; padding: 10px 16px; font-size: 15px; box-shadow: 0 5px 15px rgba(255,107,107,.2); }
+  .q-track { padding-block: 18px 28px; scroll-snap-type: x proximity; }
+  .quote { position: relative; isolation: isolate; overflow: hidden; flex: 0 0 min(350px, 86%); min-height: 270px; scroll-snap-align: center; background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(255,253,248,.94)); border-radius: 24px; padding: 22px; box-shadow: 0 12px 30px rgba(45,52,54,.075), inset 0 1px 0 #fff; display: flex; flex-direction: column; gap: 14px; border: 1px solid rgba(45,52,54,.08); user-select: none; transition: border-color .25s, box-shadow .25s, transform .25s; }
+  .quote::before { content: '“'; position: absolute; z-index: -1; inset-inline-end: 18px; top: -24px; font: 900 112px/1 'Fredoka', sans-serif; color: #FF6B6B; opacity: .055; }
+  .quote.active { border-color: rgba(255,180,70,.55); box-shadow: 0 16px 38px rgba(45,52,54,.1); }
+  .q-top { display: flex; gap: 11px; align-items: center; }
+  .q-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(145deg, #FFF0D3, #FFE0E0); color: #D94F4F; border: 3px solid #fff; box-shadow: 0 3px 10px rgba(45,52,54,.08); font-weight: 900; font-size: 20px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .q-person { min-width: 0; flex: 1; }
+  .q-name { font-weight: 900; color: #2D3436; line-height: 1.35; }
+  .q-role { font-size: 12px; color: #6B7280; margin-top: 3px; }
+  .q-new { display: inline-block; font-size: 10px; background: #E8F8F0; color: #087A46; padding: 2px 7px; border-radius: 7px; margin-inline-start: 4px; }
+  .q-rating { display: inline-flex; align-items: center; gap: 4px; flex: none; padding: 6px 9px; border: 1px solid #F5E3B3; border-radius: 11px; background: #FFFAEC; color: #8A5B00; font: 800 13px/1 'Fredoka','Tajawal',sans-serif; }
+  .q-rating span { color: #EBAE22; font-size: 15px; }
+  .q-text { color: #374151; flex: 1; margin: 0; font-size: 16px; line-height: 1.85; }
+  .q-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid #F0ECE7; }
+  .q-fav { font-size: 12px; font-weight: 700; background: #FFF8E1; color: #855C0B; padding: 6px 10px; border-radius: 11px; }
+  .q-like { min-height: 40px; padding: 7px 12px; border-radius: 12px; border: 1px solid #E9E5E1; font-weight: 800; color: #4B5563; background: rgba(255,255,255,.8); transition: transform .18s, background .18s, border-color .18s; }
+  .q-like:hover { transform: translateY(-1px); border-color: #FFC9C9; }
+  .q-like.on { border-color: #FFC9C9; background: #FFF1F1; color: #D61F4B; }
+  .rv-thanks { margin: 6px 0 0; font-size: 12px; font-weight: 800; color: #087A46; }
+  @media (max-width: 480px) { .reviews-head { gap: 10px; } .reviews-heading .sec-title { font-size: 26px; } #open-review { padding-inline: 12px; font-size: 13px; } .quote { padding: 19px; min-height: 260px; } }
 
   /* Review modal */
-  .rv-modal { position: fixed; inset: 0; background: rgba(15,23,42,.5); z-index: 1000; display: flex; align-items: flex-end; justify-content: center; padding: 12px; }
+  .rv-modal { position: fixed; inset: 0; background: rgba(15,23,42,.5); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); z-index: 1000; display: flex; align-items: flex-end; justify-content: center; padding: 12px; }
   .rv-modal[hidden] { display: none; }
   @media (min-width: 640px) { .rv-modal { align-items: center; } }
-  .rv-box { position: relative; background: #fff; border-radius: 28px; padding: 24px; width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 6px; max-height: 92vh; overflow: auto; }
+  .rv-box { position: relative; background: rgba(255,255,255,.97); border: 1px solid rgba(255,255,255,.8); box-shadow: 0 24px 70px rgba(15,23,42,.22); border-radius: 26px; padding: 24px; width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 6px; max-height: 92vh; overflow: auto; }
   .rv-box h3 { font-size: 22px; font-weight: 900; color: #2D3436; margin-bottom: 6px; }
   .rv-box label { font-size: 13px; font-weight: 800; color: #374151; margin-top: 6px; }
-  .rv-box input, .rv-box select, .rv-box textarea { width: 100%; border: 2px solid #E5E7EB; border-radius: 14px; padding: 10px 12px; font: inherit; }
-  .rv-box input:focus, .rv-box select:focus, .rv-box textarea:focus { outline: none; border-color: #FF6B6B; }
+  .rv-box input, .rv-box select, .rv-box textarea { width: 100%; border: 1px solid #DDDEDF; border-radius: 14px; padding: 11px 13px; font: inherit; background: #fff; }
+  .rv-box input:focus, .rv-box select:focus, .rv-box textarea:focus { outline: 3px solid rgba(255,107,107,.16); border-color: #FF6B6B; }
   .rv-row { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; }
   .rv-x { position: absolute; top: 14px; inset-inline-end: 14px; width: 40px; height: 40px; border-radius: 50%; background: #F3F4F6; font-weight: 900; }
   .rv-stars { display: flex; gap: 4px; direction: ltr; justify-content: flex-end; }
-  .rv-stars button { font-size: 32px; color: #E5E7EB; min-width: 44px; min-height: 44px; }
-  .rv-stars button.on { color: #FFC83D; }
-  .rv-err { color: #E11D48; font-size: 13px; font-weight: 700; }
+  .rv-stars button { font-size: 30px; color: #E5E7EB; min-width: 44px; min-height: 44px; border-radius: 12px; }
+  .rv-stars button.on { color: #E9AC20; }
+  .rv-err { color: #D61F4B; font-size: 13px; font-weight: 700; }
   .rv-box .btn-primary { margin-top: 12px; }
-  .cta-banner { background: linear-gradient(135deg, #FF6B6B 0%, #FFB86B 100%); border-radius: 32px; padding: 40px 24px; text-align: center; color: #fff; box-shadow: 0 20px 40px rgba(255,107,107,.25); }
-  .cta-w { background: #fff; color: #FF6B6B; font-weight: 900; padding: 14px 30px; border-radius: 999px; font-size: 18px; }
-  .cta-o { background: rgba(255,255,255,.2); border: 2px solid #fff; color: #fff; font-weight: 900; padding: 14px 30px; border-radius: 999px; font-size: 18px; }
+  .cta-banner { background: linear-gradient(135deg, #FF6B6B 0%, #FFB86B 100%); border-radius: 30px; padding: 40px 24px; text-align: center; color: #fff; box-shadow: 0 20px 40px rgba(255,107,107,.25); }
+  .cta-actions { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.3); box-shadow: 0 12px 30px rgba(129,56,34,.12); }
+  .cta-w, .cta-o { display: inline-flex; align-items: center; min-height: 52px; font-weight: 900; padding: 13px 22px; border-radius: 16px; font-size: 17px; transition: transform .2s, background .2s; }
+  .cta-w { background: #fff; color: #E65252; border: 1px solid rgba(255,255,255,.8); }
+  .cta-o { background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.65); color: #fff; }
+  .cta-w:hover, .cta-o:hover { transform: translateY(-2px); }
+  .cta-o:hover { background: rgba(255,255,255,.22); }
+  @media (prefers-reduced-motion: reduce) { .brand-lockup, .brand-lockup .arm, .brand-sparkle, .mascot, .mascot .eye { animation: none !important; } }
 
 </style>
 </head>
@@ -163,24 +192,29 @@
   <div class="hero-blob blob-1"></div>
   <div class="hero-blob blob-2"></div>
   <div class="relative z-10">
-    <svg class="mascot" viewBox="0 0 140 140" role="img" aria-label="حرفوش">
-      <ellipse cx="70" cy="132" rx="34" ry="5" fill="#000" opacity=".08"/>
-      <g class="arm"><path d="M30 92 Q14 78 18 62" stroke="#FFB347" stroke-width="10" stroke-linecap="round" fill="none"/></g>
-      <path d="M110 92 Q122 104 116 116" stroke="#FFB347" stroke-width="10" stroke-linecap="round" fill="none"/>
-      <rect x="28" y="40" width="84" height="88" rx="40" fill="#FFD93D"/>
-      <path d="M42 46 L36 22 L56 40 Z M98 46 L104 22 L84 40 Z" fill="#FFD93D"/>
-      <ellipse cx="70" cy="104" rx="24" ry="18" fill="#FFF3B0"/>
-      <ellipse class="eye" cx="55" cy="74" rx="7" ry="9" fill="#2D3436"/>
-      <ellipse class="eye" cx="85" cy="74" rx="7" ry="9" fill="#2D3436"/>
-      <circle cx="57" cy="71" r="2.5" fill="#fff"/><circle cx="87" cy="71" r="2.5" fill="#fff"/>
-      <circle cx="44" cy="88" r="6" fill="#FF6B6B" opacity=".35"/><circle cx="96" cy="88" r="6" fill="#FF6B6B" opacity=".35"/>
-      <path d="M62 88 Q70 96 78 88" stroke="#2D3436" stroke-width="3" stroke-linecap="round" fill="none"/>
-      <text x="70" y="114" text-anchor="middle" font-family="Tajawal" font-weight="900" font-size="20" fill="#FF6B6B">ح</text>
-    </svg>
-    <h1 class="hero-title mb-3" data-ar="حرفي" data-en="Harfi">حرفي</h1>
+    <h1 class="hero-heading">
+      <button type="button" class="brand-lockup" id="brand-lockup" aria-label="حرفي — اضغط لتحية حرفوش">
+        <svg class="mascot" viewBox="0 0 140 140" role="img" aria-label="حرفوش">
+          <ellipse cx="70" cy="132" rx="34" ry="5" fill="#000" opacity=".08"/>
+          <g class="arm"><path d="M30 92 Q14 78 18 62" stroke="#FFB347" stroke-width="10" stroke-linecap="round" fill="none"/></g>
+          <path d="M110 92 Q122 104 116 116" stroke="#FFB347" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <rect x="28" y="40" width="84" height="88" rx="40" fill="#FFD93D"/>
+          <path d="M42 46 L36 22 L56 40 Z M98 46 L104 22 L84 40 Z" fill="#FFD93D"/>
+          <ellipse cx="70" cy="104" rx="24" ry="18" fill="#FFF3B0"/>
+          <ellipse class="eye" cx="55" cy="74" rx="7" ry="9" fill="#2D3436"/>
+          <ellipse class="eye" cx="85" cy="74" rx="7" ry="9" fill="#2D3436"/>
+          <circle cx="57" cy="71" r="2.5" fill="#fff"/><circle cx="87" cy="71" r="2.5" fill="#fff"/>
+          <circle cx="44" cy="88" r="6" fill="#FF6B6B" opacity=".35"/><circle cx="96" cy="88" r="6" fill="#FF6B6B" opacity=".35"/>
+          <path d="M62 88 Q70 96 78 88" stroke="#2D3436" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <text x="70" y="114" text-anchor="middle" font-family="Tajawal" font-weight="900" font-size="20" fill="#FF6B6B">ح</text>
+        </svg>
+        <span class="hero-title" data-ar="حرفي" data-en="Harfi">حرفي</span>
+        <span class="brand-sparkle one" aria-hidden="true">✦</span><span class="brand-sparkle two" aria-hidden="true">✦</span>
+      </button>
+    </h1>
     <p class="text-2xl md:text-3xl text-gray-800 mb-3 font-bold" data-ar="عالمٌ من الحروف والقصص" data-en="A world of letters and stories">عالمٌ من الحروف والقصص</p>
     <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto" data-ar="حروف عربية بالتشكيل والأغاني، حروف إنجليزية، حساب وجداول ضرب، 22 دولة عربية بأناشيدها، قصص، تلوين ورسم وألعاب — كل ذلك في مكانٍ واحد." data-en="Arabic letters with diacritics and songs, English letters, math and times tables, 22 Arab countries with anthems, stories, coloring, drawing and games — all in one place.">حروف عربية بالتشكيل والأغاني، حروف إنجليزية، حساب وجداول ضرب، 22 دولة عربية بأناشيدها، قصص، تلوين ورسم وألعاب — كل ذلك في مكانٍ واحد.</p>
-    <div class="flex flex-wrap justify-center gap-3 mb-6">
+    <div class="action-dock hero-actions">
       <a href="/arabic.html" class="btn-primary" data-href-ar="/arabic.html" data-href-en="/english.html" data-ar="🚀 ابدأ الرحلة" data-en="🚀 Start the journey">🚀 ابدأ الرحلة</a>
       <a href="/stories.html" class="btn-ghost" data-ar="🌙 استمع لقصة" data-en="🌙 Listen to a story">🌙 استمع لقصة</a>
     </div>
@@ -287,9 +321,12 @@
 <!-- TESTIMONIALS (horizontal, likes, add review) -->
 <section class="tight bg-fade-5">
   <div class="max-w-6xl mx-auto px-4">
-    <div class="text-center mb-4">
-      <h2 class="sec-title" data-ar="ماذا يقول الأهل؟" data-en="What parents say">ماذا يقول الأهل؟</h2>
-      <div class="q-summary"><span class="q-big" id="q-avg">5.0</span><span class="stars">★★★★★</span><span class="sec-sub" id="q-count"></span></div>
+    <div class="reviews-head">
+      <div class="reviews-heading"><h2 class="sec-title" data-ar="آراء الأهل" data-en="Parent reviews">آراء الأهل</h2></div>
+      <div class="review-action">
+        <button type="button" class="btn-primary" id="open-review" data-ar="✍️ أضف رأيك" data-en="✍️ Add your review">✍️ أضف رأيك</button>
+        <p class="rv-thanks" id="rv-thanks" hidden data-ar="شكراً! أُضيف رأيك" data-en="Thank you! Your review was added">شكراً! أُضيف رأيك</p>
+      </div>
     </div>
     <div class="slider-wrap">
       <div class="carousel-track q-track" id="q-track"></div>
@@ -298,10 +335,6 @@
         <div class="c-dots" id="q-dots"></div>
         <button class="c-nav" id="q-next" aria-label="التالي">›</button>
       </div>
-    </div>
-    <div class="text-center mt-5">
-      <button type="button" class="btn-primary" id="open-review" data-ar="✍️ أضف رأيك" data-en="✍️ Add your review">✍️ أضف رأيك</button>
-      <p class="rv-thanks" id="rv-thanks" hidden data-ar="🎉 شكراً! أُضيف رأيك" data-en="🎉 Thank you! Your review was added">🎉 شكراً! أُضيف رأيك</p>
     </div>
   </div>
 </section>
@@ -331,7 +364,7 @@
   <div class="cta-banner">
     <h2 class="text-3xl md:text-4xl font-black mb-3" data-ar="جاهز لتبدأ الرحلة؟ 🚀" data-en="Ready to start the journey? 🚀">جاهز لتبدأ الرحلة؟ 🚀</h2>
     <p class="text-lg opacity-95 mb-6" data-ar="مجاناً وبدون تسجيل — ابدأ الآن." data-en="Free, no sign-up — start now.">مجاناً وبدون تسجيل — ابدأ الآن.</p>
-    <div class="flex flex-wrap justify-center gap-3">
+    <div class="action-dock cta-actions">
       <a href="/arabic.html" class="cta-w" data-ar="ابدأ بالعربية" data-en="Start in Arabic">ابدأ بالعربية</a>
       <a href="/english.html" class="cta-o" data-ar="ابدأ بالإنجليزية" data-en="Start in English">ابدأ بالإنجليزية</a>
     </div>
