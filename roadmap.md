@@ -14,4 +14,5 @@
 - [x] Phase 1: Pro removed, sound-activation notice removed.
 - [x] Phase 2: feelings/directions/colors moved into Arabic and English sections; explore page removed.
 - [x] Phase 3: landing spacing/typography, settings bottom sheet, smaller game buttons.
+- [x] Landing refresh: open animated Harfi/Harfoosh brand, paired squircle action docks, premium parent-review cards with compact ratings, gentle pausable drift, local reviews/likes and reduced-motion support; tested by tests/landing_experience_test.py.
 - [ ] Phases 4-6: creative studio, info pages/footer, stories + file split (await permission).

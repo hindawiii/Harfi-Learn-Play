@@ -40,7 +40,7 @@
     'لماذا حرفي؟': 'Why Harfi?', 'نطق ذكي': 'Smart speech', 'صوت بطيء وعادي وسريع لكل عمر': 'Slow, normal and fast voice for every age',
     'لغتان بضغطة': 'Two languages, one tap', 'بدّل بين العربية والإنجليزية فوراً': 'Switch between Arabic and English instantly',
     'إعدادات وصول': 'Accessibility settings', 'حجم الخط، التباين، الوضع الداكن والحركة': 'Text size, contrast, dark mode and motion',
-    'آمن 100%': '100% safe', 'بدون إعلانات ولا تتبّع': 'No ads and no tracking', 'ماذا يقول الأهل؟': 'What parents say',
+    'آمن 100%': '100% safe', 'بدون إعلانات ولا تتبّع': 'No ads and no tracking', 'آراء الأهل': 'Parent reviews', 'ماذا يقول الأهل؟': 'What parents say',
     '«ابنتي تعلمت الحروف في أسبوعين فقط، تصميم رائع وممتع.»': '"My daughter learned her letters in just two weeks — lovely and fun."', '— أم سارة': "— Sara's mother",
     '«أخيراً تطبيق عربي بجودة عالية وبدون إعلانات مزعجة.»': '"Finally a high-quality Arabic app without annoying ads."', '— أبو محمد': "— Mohammed's father",
     '«القصص والأغاني جميلة جداً، أطفالي يطلبونها كل ليلة.»': '"The stories and songs are beautiful; my kids ask for them every night."', '— أم يوسف': "— Yousef's mother",

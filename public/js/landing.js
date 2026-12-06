@@ -14,7 +14,21 @@
   const cnt = $('sections-count');
   if (cnt) cnt.textContent = t(`${C.sections.length} تجارب تعليمية بين يديك — اسحب أو استخدم الأسهم`, `${C.sections.length} learning experiences — swipe or use the arrows`);
 
-  /* ---------- Manual slider helper (no autoplay) ---------- */
+  /* ---------- Brand greeting (motion-safe, no unexpected audio) ---------- */
+  const brand = $('brand-lockup');
+  if (brand) {
+    brand.setAttribute('aria-label', t('حرفي — اضغط لتحية حرفوش', 'Harfi — press to greet Harfoosh'));
+    let cheerTimer;
+    brand.addEventListener('click', () => {
+      clearTimeout(cheerTimer);
+      brand.classList.remove('is-cheering');
+      void brand.offsetWidth;
+      brand.classList.add('is-cheering');
+      cheerTimer = setTimeout(() => brand.classList.remove('is-cheering'), 760);
+    });
+  }
+
+  /* ---------- Manual slider helper (section cards never autoplay) ---------- */
   function slider(track, prev, next, dots) {
     const items = () => Array.from(track.children);
     const step = () => { const f = items()[0]; return f ? f.getBoundingClientRect().width + 20 : 300; };
@@ -32,7 +46,8 @@
       items().forEach((c, k) => c.classList.toggle('active', k === i));
       if (dots) Array.from(dots.children).forEach((d, k) => d.classList.toggle('active', k === i));
     }
-    if (dots) {
+    function refreshDots() {
+      if (!dots) return;
       dots.innerHTML = '';
       items().forEach((c, i) => {
         const d = document.createElement('button'); d.className = 'dot'; d.setAttribute('aria-label', String(i + 1));
@@ -47,8 +62,9 @@
     window.addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 5) moved = true; track.scrollLeft = sl - dx; });
     window.addEventListener('pointerup', () => { down = false; });
     track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    refreshDots();
     sync();
-    return { sync };
+    return { sync, refresh() { refreshDots(); sync(); } };
   }
 
   /* ---------- Sections carousel ---------- */
@@ -95,19 +111,16 @@
     qTrack.innerHTML = list.map(r => {
       const on = !!liked[r.id];
       return `<article class="quote">
-        <div class="q-top"><div class="q-avatar">${esc((r.name || '؟').trim().charAt(0))}</div>
-          <div><div class="q-name">${esc(r.name)}${r.mine ? ` <span class="q-new">${t('رأيك', 'You')}</span>` : ''}</div><div class="q-role">${esc(r.role || '')}${r.age ? ` · ${t('عمر الطفل', 'Child age')} ${r.age}` : ''}</div></div></div>
-        <div class="stars">${'★'.repeat(r.stars)}<span class="off">${'★'.repeat(5 - r.stars)}</span></div>
+        <div class="q-top"><div class="q-avatar" aria-hidden="true">${esc((r.name || '؟').trim().charAt(0))}</div>
+          <div class="q-person"><div class="q-name">${esc(r.name)}${r.mine ? ` <span class="q-new">${t('رأيك', 'You')}</span>` : ''}</div><div class="q-role">${esc(r.role || '')}${r.age ? ` · ${t('عمر الطفل', 'Child age')} ${r.age}` : ''}</div></div>
+          <div class="q-rating" aria-label="${r.stars} / 5"><span aria-hidden="true">★</span>${r.stars}</div></div>
         <p class="q-text">«${esc(r.text)}»</p>
         <div class="q-foot">${r.fav ? `<span class="q-fav">💛 ${esc(r.fav)}</span>` : '<span></span>'}
-          <button type="button" class="q-like${on ? ' on' : ''}" data-id="${r.id}" aria-pressed="${on}">${on ? '❤️' : '🤍'} <span>${(r.likes || 0) + (on ? 1 : 0)}</span></button></div>
+          <button type="button" class="q-like${on ? ' on' : ''}" data-id="${r.id}" aria-pressed="${on}" aria-label="${t('إعجاب بهذا الرأي', 'Like this review')}">${on ? '❤️' : '🤍'} <span>${(r.likes || 0) + (on ? 1 : 0)}</span></button></div>
       </article>`;
     }).join('');
-    const total = list.reduce((a, r) => a + r.stars, 0);
-    const avg = $('q-avg'); if (avg) avg.textContent = (total / list.length).toFixed(1);
-    const n = $('q-count'); if (n) n.textContent = t(`${list.length} تقييم`, `${list.length} reviews`);
     if (!qs) qs = slider(qTrack, $('q-prev'), $('q-next'), $('q-dots'));
-    else { const d = $('q-dots'); d.innerHTML = ''; Array.from(qTrack.children).forEach((c, i) => { const b = document.createElement('button'); b.className = 'dot'; b.addEventListener('click', () => c.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })); d.appendChild(b); }); qs.sync(); }
+    else qs.refresh();
   }
   if (qTrack) {
     qTrack.addEventListener('click', e => {
@@ -118,6 +131,45 @@
       b.classList.toggle('on', on); b.firstChild.textContent = on ? '❤️ ' : '🤍 '; b.setAttribute('aria-pressed', on);
     });
     renderReviews();
+    gentleReviewMotion(qTrack);
+  }
+
+  /* Slow drift (about 18 px/s); pauses for touch, mouse, focus and reduced motion. */
+  function gentleReviewMotion(track) {
+    const media = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+    let hover = false, contact = false, focused = false, direction = 1, last = 0, resumeAt = 0, position = track.scrollLeft;
+    const reduced = () => media.matches || document.body.classList.contains('harfi-reduce-motion') || document.body.classList.contains('harfi-no-motion');
+    const pauseBriefly = () => { resumeAt = performance.now() + 4500; };
+    track.addEventListener('pointerenter', () => { hover = true; });
+    track.addEventListener('pointerleave', () => { hover = false; pauseBriefly(); });
+    track.addEventListener('pointerdown', () => { contact = true; track.style.scrollSnapType = 'none'; });
+    const release = () => { if (!contact) return; contact = false; track.style.scrollSnapType = ''; pauseBriefly(); };
+    window.addEventListener('pointerup', release, { passive: true });
+    window.addEventListener('pointercancel', release, { passive: true });
+    track.addEventListener('focusin', () => { focused = true; });
+    track.addEventListener('focusout', () => { setTimeout(() => { focused = track.contains(document.activeElement); pauseBriefly(); }, 0); });
+    [$('q-prev'), $('q-next')].forEach(b => b && b.addEventListener('click', pauseBriefly));
+    function frame(now) {
+      const elapsed = Math.min(34, last ? now - last : 16); last = now;
+      const paused = reduced() || hover || contact || focused || document.hidden || now < resumeAt;
+      if (!paused && track.scrollWidth > track.clientWidth + 2) {
+        // Disable snapping and retain fractional pixels; integer rounding otherwise cancels tiny steps.
+        track.style.scrollSnapType = 'none';
+        const rtl = getComputedStyle(track).direction === 'rtl';
+        const max = track.scrollWidth - track.clientWidth;
+        const x = track.scrollLeft;
+        if (Math.abs(position - x) > 2) position = x;
+        if (rtl ? x <= -max + 1 : x >= max - 1) direction = -1;
+        else if (rtl ? x >= -1 : x <= 1) direction = 1;
+        position += direction * (rtl ? -1 : 1) * elapsed * .018;
+        track.scrollLeft = position;
+      } else {
+        position = track.scrollLeft;
+        if (!contact) track.style.scrollSnapType = '';
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
   }
 
   /* ---------- Add review modal ---------- */
@@ -132,8 +184,9 @@
     starsBox.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { rating = +b.dataset.v; paintStars(); } });
     paintStars();
   }
-  const open = () => { modal.hidden = false; setTimeout(() => $('rv-name').focus(), 30); };
-  const close = () => { modal.hidden = true; };
+  let returnFocus;
+  const open = () => { returnFocus = document.activeElement; modal.hidden = false; document.body.style.overflow = 'hidden'; setTimeout(() => $('rv-name').focus(), 30); };
+  const close = () => { modal.hidden = true; document.body.style.overflow = ''; if (returnFocus && returnFocus.focus) returnFocus.focus(); };
   $('open-review') && $('open-review').addEventListener('click', open);
   modal && modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('[data-close]')) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal && !modal.hidden) close(); });

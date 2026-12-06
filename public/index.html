@@ -325,7 +325,7 @@
       <div class="reviews-heading"><h2 class="sec-title" data-ar="آراء الأهل" data-en="Parent reviews">آراء الأهل</h2></div>
       <div class="review-action">
         <button type="button" class="btn-primary" id="open-review" data-ar="✍️ أضف رأيك" data-en="✍️ Add your review">✍️ أضف رأيك</button>
-        <p class="rv-thanks" id="rv-thanks" hidden data-ar="شكراً! أُضيف رأيك" data-en="Thank you! Your review was added">شكراً! أُضيف رأيك</p>
+        <p class="rv-thanks" id="rv-thanks" role="status" aria-live="polite" hidden data-ar="شكراً! أُضيف رأيك" data-en="Thank you! Your review was added">شكراً! أُضيف رأيك</p>
       </div>
     </div>
     <div class="slider-wrap">
@@ -341,9 +341,9 @@
 
 <!-- REVIEW MODAL -->
 <div class="rv-modal" id="review-modal" hidden>
-  <form class="rv-box" id="review-form" novalidate>
+  <form class="rv-box" id="review-form" role="dialog" aria-modal="true" aria-labelledby="review-title" novalidate>
     <button type="button" class="rv-x" data-close aria-label="إغلاق">✕</button>
-    <h3 data-ar="شاركنا رأيك" data-en="Share your review">شاركنا رأيك</h3>
+    <h3 id="review-title" data-ar="شاركنا رأيك" data-en="Share your review">شاركنا رأيك</h3>
     <label data-ar="تقييمك" data-en="Your rating">تقييمك</label>
     <div class="rv-stars" id="rv-stars"></div>
     <label for="rv-name" data-ar="الاسم (مثال: أم سارة)" data-en="Name (e.g. Sarah’s mum)">الاسم (مثال: أم سارة)</label>
