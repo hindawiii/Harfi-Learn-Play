@@ -17,208 +17,180 @@
 <link rel="stylesheet" href="/css/style.css" />
 <style>
   body{font-family:'Tajawal',sans-serif;background:linear-gradient(135deg,#FFF3E0 0%,#E1F5FE 100%);min-height:100vh}
-  .corner-tabs{display:flex;gap:10px;justify-content:center;margin-bottom:20px;flex-wrap:wrap}
-  .corner-tab{padding:12px 26px;border-radius:999px;background:#fff;color:#333;font-weight:900;border:3px solid transparent;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.06);min-height:44px}
-  .corner-tab.active{background:linear-gradient(135deg,#FF6B6B,#FF9F45);color:#fff;border-color:#fff;transform:translateY(-2px)}
-
-  .swatch{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer;transition:.15s}
-  .swatch:hover{transform:scale(1.1)}
-  .swatch.active{transform:scale(1.2);box-shadow:0 0 0 3px #333}
-
-  .shape-cat{padding:8px 16px;border-radius:999px;background:#F1F3F5;color:#495057;font-weight:700;border:none;cursor:pointer;min-height:40px;font-size:14px}
+  body.studio-open{overflow:hidden}
+  /* شريط الأركان الكبسولي */
+  .corner-tabs{display:flex;gap:4px;justify-content:center;margin:0 auto 16px;padding:4px;background:rgba(255,255,255,.7);backdrop-filter:blur(10px);border-radius:18px;width:max-content;max-width:100%;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+  .corner-tab{padding:9px 16px;border-radius:14px;background:transparent;color:#334155;font-weight:900;border:0;cursor:pointer;min-height:44px;font-size:15px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .corner-tab.active{background:linear-gradient(135deg,#FF6B6B,#FF9F45);color:#fff;box-shadow:0 4px 12px rgba(255,107,107,.35)}
+  /* تصنيفات المعرض */
+  .cat-strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
+  .cat-strip::-webkit-scrollbar{display:none}
+  @media(min-width:700px){.cat-strip{justify-content:center;-webkit-mask-image:none}}
+  .shape-cat{flex:0 0 auto;scroll-snap-align:start;padding:8px 14px;border-radius:14px;background:#F1F5F9;color:#475569;font-weight:800;border:none;cursor:pointer;min-height:44px;font-size:14px}
   .shape-cat.active{background:#4ECDC4;color:#fff}
-  .shape-thumb{background:#fff;border-radius:14px;padding:8px;cursor:pointer;border:3px solid transparent;transition:.2s;display:flex;flex-direction:column;align-items:center;gap:4px}
+  .shape-thumb{background:#fff;border-radius:16px;padding:8px;cursor:pointer;border:2px solid #EEF2F6;transition:.2s;display:flex;flex-direction:column;align-items:center;gap:4px}
   .shape-thumb:hover{border-color:#FFD93D;transform:translateY(-2px)}
-  .shape-thumb.active{border-color:#FF6B6B;background:#FFF3E0}
-  .shape-thumb svg{width:60px;height:60px}
-  .shape-thumb .lbl{font-size:11px;font-weight:700;color:#495057}
-
-  #coloring-svg *, #coloring-svg path, #coloring-svg circle, #coloring-svg rect, #coloring-svg polygon, #coloring-svg ellipse{
-    cursor:pointer;transition:fill .15s;stroke:#2D3436;stroke-width:3;stroke-linejoin:round
-  }
-  #coloring-svg *:hover{opacity:.85}
-  #coloring-svg g[clip-path] *{stroke:none}
-  #coloring-svg [fill="none"]{fill:none}
+  .shape-thumb svg,.shape-thumb img{width:100%;aspect-ratio:1;height:auto}
+  .shape-thumb .lbl{font-size:12px;font-weight:700;color:#475569}
   .shape-thumb svg *{stroke:#2D3436;stroke-width:6;stroke-linejoin:round}
   .shape-thumb svg g[clip-path] *{stroke:none}
 
-
-  .sticker-btn{font-size:26px;width:46px;height:46px;border-radius:12px;background:#F8F9FA;border:none;cursor:pointer}
-  .sticker-btn:active{transform:scale(.9)}
-  #tool-cursor{position:absolute;pointer-events:none;font-size:34px;transform:translate(-20%,-85%);display:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25));z-index:5}
-  .st-tab{white-space:nowrap;padding:6px 12px;border-radius:999px;background:#F1F3F5;font-weight:700;font-size:13px;border:none;cursor:pointer;min-height:40px}
-  .st-tab.active{background:#4ECDC4;color:#fff}
-  .layer-chip{flex:0 0 auto;width:48px;height:48px;border-radius:12px;background:#fff;border:2px solid #E9ECEF;font-size:26px;cursor:pointer}
-  .layer-chip.active{border-color:#4ECDC4;box-shadow:0 0 0 3px rgba(78,205,196,.3)}
-  .studio{display:grid;gap:12px}
-  .studio-stage{position:sticky;top:8px;z-index:5;background:#fff;padding-bottom:6px}
-  .studio-panel{max-height:46vh;overflow-y:auto;overscroll-behavior:contain;padding:4px}
-  @media (min-width:900px){
-    .studio{grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);align-items:start}
-    .studio-panel{max-height:calc(100vh - 120px)}
+  /* الاستوديو الغامر: شاشة كاملة بلا تمرير */
+  .studio-screen{position:fixed;inset:0;z-index:1000;background:#F8FAFC;display:none;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  .studio-screen.open{display:grid}
+  .st-top{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#fff;border-bottom:1px solid #EEF2F6}
+  .st-title{flex:1;font-weight:900;color:#1E293B;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+  .icon-btn{width:44px;height:44px;flex:0 0 44px;border-radius:14px;border:0;background:#F1F5F9;font-size:19px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+  .icon-btn:active{transform:scale(.92)}
+  .icon-btn.primary{background:#4ECDC4;color:#fff}
+  .st-body{display:grid;grid-template-columns:minmax(0,1fr);min-height:0}
+  .st-stage{position:relative;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px;overflow:hidden}
+  .st-stage canvas{max-width:100%;max-height:100%;width:auto;height:auto;background:#fff;border-radius:18px;box-shadow:0 6px 24px rgba(15,23,42,.08);touch-action:none;cursor:crosshair;display:block}
+  .st-dock{background:#fff;border-top:1px solid #EEF2F6;padding:8px 10px;display:flex;flex-direction:column;gap:8px}
+  .row-scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:center;padding:2px}
+  .row-scroll::-webkit-scrollbar{display:none}
+  .tool-btn{flex:0 0 auto;width:48px;height:48px;border-radius:14px;background:#F8FAFC;border:2px solid #EEF2F6;cursor:pointer;font-size:22px;display:inline-flex;align-items:center;justify-content:center;transition:.15s}
+  .tool-btn.active{background:#E6FAF8;border-color:#4ECDC4;transform:translateY(-3px);box-shadow:0 6px 12px rgba(78,205,196,.3)}
+  .chip-btn{flex:0 0 auto;min-height:44px;padding:0 12px;border-radius:14px;background:#F1F5F9;border:2px solid transparent;font-weight:800;font-size:13px;color:#334155;cursor:pointer;white-space:nowrap}
+  .chip-btn.active{background:#E6FAF8;border-color:#4ECDC4}
+  .swatch{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.18);cursor:pointer;transition:.15s}
+  .swatch.active{transform:scale(1.15);box-shadow:0 0 0 3px #1E293B}
+  .size-row{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:#475569}
+  .size-row input{flex:1;accent-color:#4ECDC4}
+  .brush-btn{flex:0 0 auto;width:44px;height:44px;border-radius:14px;background:#F8FAFC;border:2px solid #EEF2F6;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .brush-btn.active{border-color:#4ECDC4;background:#E6FAF8}
+  .brush-dot{background:#1E293B;border-radius:50%}
+  .st-side{display:none}
+  @media(min-width:900px){
+    .st-body{grid-template-columns:minmax(0,1fr) 340px}
+    .st-side{display:flex;flex-direction:column;gap:12px;overflow-y:auto;background:#fff;border-inline-start:1px solid #EEF2F6;padding:14px}
+    .st-dock .phone-only{display:none}
   }
-  @media (max-width:899px){ #draw-canvas{max-height:44vh;width:auto} }
-  #draw-canvas{background:#fff;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.08);touch-action:none;cursor:crosshair;max-width:100%;height:auto;display:block;margin:0 auto}
-  .tool-btn{padding:10px 16px;border-radius:12px;background:#fff;color:#495057;font-weight:700;border:2px solid #E9ECEF;cursor:pointer;min-height:44px;font-size:14px}
-  .tool-btn.active{background:#4ECDC4;color:#fff;border-color:#4ECDC4}
-  .tool-btn:hover{border-color:#4ECDC4}
-  .brush-btn{width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #E9ECEF;cursor:pointer;display:flex;align-items:center;justify-content:center}
-  .brush-btn.active{border-color:#FF6B6B;background:#FFF3E0}
-  .brush-dot{background:#2D3436;border-radius:50%}
+  /* درج الملصقات/المساعدات على الهاتف داخل الاستوديو */
+  .st-sheet{position:absolute;inset-inline:0;bottom:0;max-height:62%;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.15);transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;z-index:3}
+  .st-sheet.open{transform:none}
+  .st-sheet .grab{width:44px;height:5px;border-radius:9px;background:#CBD5E1;margin:8px auto}
+  .st-sheet .inner{overflow-y:auto;overscroll-behavior:contain;padding:0 14px 14px}
+  @media(min-width:900px){.st-sheet{display:none}}
+  .sec-h{font-size:13px;font-weight:900;color:#475569;margin-bottom:6px}
+  .sticker-btn{font-size:26px;width:46px;height:46px;border-radius:12px;background:#F8FAFC;border:none;cursor:pointer}
+  .sticker-btn:active{transform:scale(.9)}
+  .st-tab{flex:0 0 auto;white-space:nowrap;padding:6px 12px;border-radius:12px;background:#F1F5F9;font-weight:700;font-size:13px;border:none;cursor:pointer;min-height:40px}
+  .st-tab.active{background:#4ECDC4;color:#fff}
+  .layer-chip{flex:0 0 auto;width:44px;height:44px;border-radius:12px;background:#fff;border:2px solid #E9ECEF;font-size:24px;cursor:pointer}
+  .layer-chip.active{border-color:#4ECDC4;box-shadow:0 0 0 3px rgba(78,205,196,.3)}
+  #layer-strip{position:absolute;top:8px;inset-inline-start:8px;z-index:2;max-width:calc(100% - 16px)}
+  #layer-strip:empty{display:none}
+  #tool-cursor{position:absolute;pointer-events:none;font-size:34px;transform:translate(-20%,-85%);display:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25));z-index:5}
 </style>
 </head>
 <body>
 <div id="nav-root"></div>
 
-<section class="max-w-4xl mx-auto px-4 pt-8 text-center">
-  <div class="text-6xl mb-2">🎨</div>
-  <h1 class="text-3xl md:text-4xl font-black text-gray-800 mb-2">لوّن وارسم</h1>
-  <p class="text-gray-600 mb-6">اختر ركن التلوين أو الرسم الحر ✨</p>
+<section class="max-w-4xl mx-auto px-4 pt-6 text-center">
+  <h1 class="text-3xl md:text-4xl font-black text-gray-800 mb-1">🎨 لوّن وابتكر</h1>
+  <p class="text-gray-600 mb-4">اختر رسمة لتلوينها أو ابدأ الرسم الحر ✨</p>
 </section>
 
-<main class="max-w-5xl mx-auto px-4 pb-16">
-  <div class="corner-tabs">
-    <button class="corner-tab active" data-corner="color">🎨 ركن التلوين</button>
-    <button class="corner-tab" data-corner="draw">✏️ ركن الرسم</button>
-  </div>
+<main class="max-w-5xl mx-auto px-4 pb-24">
+  <nav class="corner-tabs" aria-label="أركان الاستوديو">
+    <button class="corner-tab active" data-corner="color">🎨 لوّن</button>
+    <button class="corner-tab" data-corner="draw">✏️ ارسم</button>
+    <a class="corner-tab" href="/arabic.html?corner=colors">🧪 معمل الألوان</a>
+  </nav>
 
-  <!-- ============= COLOR CORNER ============= -->
-  <section id="corner-color" class="bg-white rounded-3xl shadow-xl p-5 md:p-6">
-    <!-- Categories -->
-    <div class="flex flex-wrap justify-center gap-2 mb-4">
-      <button class="shape-cat active" data-cat="arletter">🔤 حروف عربية</button>
+  <!-- معرض التلوين: اختيار فقط، والتلوين يفتح في شاشة مستقلة -->
+  <section id="corner-color" class="bg-white rounded-3xl shadow-xl p-4 md:p-6">
+    <div class="cat-strip mb-3" role="tablist">
+      <button class="shape-cat active" data-cat="cartoon">🎨 رسومات كرتونية</button>
+      <button class="shape-cat" data-cat="arletter">🔤 حروف عربية</button>
       <button class="shape-cat" data-cat="enletter">🔡 حروف إنجليزية</button>
       <button class="shape-cat" data-cat="arnum">🔢 أرقام عربية</button>
       <button class="shape-cat" data-cat="ennum">1️⃣ أرقام إنجليزية</button>
-      <button class="shape-cat" data-cat="cartoon">🎨 رسومات كرتونية</button>
-      <button class="shape-cat" data-cat="animal">🐪 حيوانات</button>
-      <button class="shape-cat" data-cat="object">🏠 أشياء</button>
-      <button class="shape-cat" data-cat="nature">🌳 طبيعة</button>
-      <button class="shape-cat" data-cat="food">🍎 طعام</button>
-      <button class="shape-cat" data-cat="vehicle">🚂 مركبات</button>
-      <button class="shape-cat" data-cat="space">🚀 فضاء</button>
-      <button class="shape-cat" data-cat="home">🕌 بيوت</button>
-
     </div>
-
-
-    <!-- Shape thumbs -->
-    <div id="shapes-grid" class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2 mb-5"></div>
-
-    <!-- Canvas -->
-    <div class="bg-gray-50 rounded-2xl p-4 flex justify-center mb-4">
-      <canvas id="coloring-canvas" aria-label="لوحة التلوين" style="width:100%;max-width:520px;height:auto;border-radius:14px;cursor:crosshair;background:#fff"></canvas>
-    </div>
-    <p class="text-center text-xs text-gray-500 mb-3">ابدأ التلوين داخل أي جزء، وستبقى الفرشاة داخله ✨</p>
-
-    <!-- Tools -->
-    <div class="flex flex-wrap justify-center gap-2 mb-3" id="color-tools">
-      <button class="tool-btn" data-tool="pen">✏️ قلم</button>
-      <button class="tool-btn active" data-tool="brush">🖌️ فرشاة</button>
-      <button class="tool-btn" data-tool="soft">☁️ ناعمة</button>
-      <button class="tool-btn" data-tool="crayon">🖍️ شمع</button>
-      <button class="tool-btn" data-tool="marker">🖊️ ماركر</button>
-      <button class="tool-btn" data-tool="fill">🪣 تعبئة</button>
-      <button class="tool-btn" data-tool="eraser">🧽 ممحاة</button>
-    </div>
-    <div class="flex flex-wrap justify-center gap-6 mb-4 text-sm font-bold text-gray-600">
-      <label>الحجم <input id="cl-size" type="range" min="6" max="70" value="22"></label>
-      <label>الشفافية <input id="cl-alpha" type="range" min="15" max="100" value="100"></label>
-    </div>
-
-    <!-- Palette -->
-    <div class="mb-3 text-center">
-      <div class="text-sm font-bold text-gray-600 mb-2">🎨 اختر لوناً</div>
-      <div id="palette-color" class="flex flex-wrap justify-center gap-2"></div>
-    </div>
-
-    <div class="flex flex-wrap justify-center gap-2 mt-4">
-      <button class="tool-btn" onclick="undoColor()">↩️ تراجع</button>
-      <button class="tool-btn" onclick="redoColor()">↪️ إعادة</button>
-      <button class="tool-btn" onclick="resetColoring()">🗑️ مسح الألوان</button>
-      <button class="tool-btn" onclick="downloadColoring()">💾 حفظ صورة</button>
-    </div>
-  </section>
-
-  <!-- ============= DRAW CORNER ============= -->
-  <section id="corner-draw" class="hidden bg-white rounded-3xl shadow-xl p-5 md:p-6">
-    <!-- Templates -->
-    <div class="mb-4 text-center">
-      <div class="text-sm font-bold text-gray-600 mb-2">📋 اختر صورة كخلفية (اختياري)</div>
-      <div class="flex flex-wrap justify-center gap-2">
-        <button class="tool-btn" onclick="loadTemplate('blank')">📄 فارغ</button>
-        <button class="tool-btn" onclick="loadTemplate('flower')">🌸 وردة</button>
-        <button class="tool-btn" onclick="loadTemplate('car')">🚗 سيارة</button>
-        <button class="tool-btn" onclick="loadTemplate('fish')">🐟 سمكة</button>
-        <button class="tool-btn" onclick="loadTemplate('house')">🏠 بيت</button>
-      </div>
-    </div>
-
-    <div class="studio">
-    <div class="studio-stage">
-    <!-- Canvas -->
-    <div class="bg-gray-50 rounded-2xl p-3 mb-2">
-      <div id="draw-wrap" style="position:relative;overflow:hidden;border-radius:14px">
-        <canvas id="draw-canvas" width="800" height="500"></canvas>
-        <div id="tool-cursor" aria-hidden="true"></div>
-      </div>
-      <div id="layer-strip" class="flex gap-2 overflow-x-auto mt-2 py-1" aria-label="ملصقات اللوحة"></div>
-    </div>
-    <!-- Tools: always next to the canvas -->
-    <div class="studio-quick flex flex-wrap justify-center gap-2">
-      <button id="tool-brush" class="tool-btn active" onclick="setTool('brush')">🖌️ فرشاة</button>
-      <button id="tool-eraser" class="tool-btn" onclick="setTool('eraser')">🧽 مطاط</button>
-      <button class="tool-btn" onclick="drawer.undo()">↩️ تراجع</button>
-      <button class="tool-btn" onclick="drawer.redo()">↪️ إعادة</button>
-      <button class="tool-btn" onclick="drawer.clear()">🗑️ مسح الكل</button>
-      <button class="tool-btn" onclick="downloadDrawing()">💾 حفظ صورة</button>
-    </div>
-    </div>
-    <div class="studio-panel">
-
-    <!-- Palette -->
-    <div class="mb-3 text-center">
-      <div class="text-sm font-bold text-gray-600 mb-2">🎨 لون الفرشاة</div>
-      <div id="palette-draw" class="flex flex-wrap justify-center gap-2"></div>
-    </div>
-
-    <!-- Brush sizes -->
-    <div class="mb-3 text-center">
-      <div class="text-sm font-bold text-gray-600 mb-2">🖌️ سماكة الفرشاة</div>
-      <div class="flex justify-center gap-3">
-        <button class="brush-btn" data-size="3"><span class="brush-dot" style="width:6px;height:6px"></span></button>
-        <button class="brush-btn active" data-size="8"><span class="brush-dot" style="width:12px;height:12px"></span></button>
-        <button class="brush-btn" data-size="16"><span class="brush-dot" style="width:20px;height:20px"></span></button>
-        <button class="brush-btn" data-size="28"><span class="brush-dot" style="width:30px;height:30px"></span></button>
-      </div>
-    </div>
-
-    <!-- Helpers -->
-    <div class="flex flex-wrap justify-center gap-2 mt-4">
-      <button id="opt-smooth" class="tool-btn active" aria-pressed="true">〰️ تنعيم الخطوط</button>
-      <button id="opt-shape" class="tool-btn" aria-pressed="false">🔷 مساعد الأشكال</button>
-      <button class="tool-btn" onclick="drawer.restoreLastOriginal()">✋ أعد رسمي الأصلي</button>
-    </div>
-    <p class="text-xs text-gray-500 text-center mt-2">مساعد الأشكال يرتّب الخط والدائرة والبيضاوي والمثلث والمربع والمستطيل، ويمكن رسم عدة أشكال متداخلة.</p>
-
-    <!-- Stickers -->
-    <div class="mt-4 text-center">
-      <div class="text-sm font-bold text-gray-600 mb-2">🌟 مكتبة الملصقات — اضغط لإضافة ملصق، اسحبه لتحريكه، واستخدم المقابض أو إصبعين للتكبير والتدوير</div>
-      <div id="sticker-tabs" class="flex gap-1 overflow-x-auto pb-1 mb-2"></div>
-      <div id="sticker-tray" class="flex flex-wrap justify-center gap-1" style="max-height:220px;overflow-y:auto"></div>
-      <div id="sticker-count" class="text-xs text-gray-500 mt-1"></div>
-      <div id="sticker-actions" class="flex flex-wrap justify-center gap-2 mt-2" hidden>
-        <button class="tool-btn" onclick="drawer.transformSelected('bigger')">➕ أكبر</button>
-        <button class="tool-btn" onclick="drawer.transformSelected('smaller')">➖ أصغر</button>
-        <button class="tool-btn" onclick="drawer.transformSelected('rotate')">🔄 تدوير</button>
-        <button class="tool-btn" onclick="drawer.transformSelected('delete')">🗑️ حذف الملصق</button>
-      </div>
-    </div>
-
-    </div>
-    </div>
+    <div id="shapes-grid" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-2"></div>
   </section>
 </main>
+
+<!-- ============= استوديو التلوين ============= -->
+<div id="studio-color" class="studio-screen" role="dialog" aria-modal="true" aria-label="لوحة التلوين">
+  <div class="st-top">
+    <button class="icon-btn" onclick="closeStudio()" aria-label="رجوع للمعرض" title="رجوع">✕</button>
+    <div class="st-title" id="color-title" data-no-i18n></div>
+    <button class="icon-btn" onclick="undoColor()" aria-label="تراجع" title="تراجع">↩️</button>
+    <button class="icon-btn" onclick="redoColor()" aria-label="إعادة" title="إعادة">↪️</button>
+    <button class="icon-btn" onclick="resetColoring()" aria-label="مسح الألوان" title="مسح الألوان">🗑️</button>
+    <button class="icon-btn primary" onclick="downloadColoring()" aria-label="حفظ صورة" title="حفظ صورة">💾</button>
+  </div>
+  <div class="st-body">
+    <div class="st-stage"><canvas id="coloring-canvas" aria-label="لوحة التلوين"></canvas></div>
+  </div>
+  <div class="st-dock">
+    <div class="row-scroll" id="color-tools" role="toolbar" aria-label="أدوات التلوين">
+      <button class="tool-btn" data-tool="pen" aria-label="قلم" title="قلم">✏️</button>
+      <button class="tool-btn active" data-tool="brush" aria-label="فرشاة" title="فرشاة">🖌️</button>
+      <button class="tool-btn" data-tool="soft" aria-label="ناعمة" title="ناعمة">☁️</button>
+      <button class="tool-btn" data-tool="crayon" aria-label="شمع" title="شمع">🖍️</button>
+      <button class="tool-btn" data-tool="marker" aria-label="ماركر" title="ماركر">🖊️</button>
+      <button class="tool-btn" data-tool="fill" aria-label="تعبئة" title="تعبئة">🪣</button>
+      <button class="tool-btn" data-tool="eraser" aria-label="ممحاة" title="ممحاة">🧽</button>
+    </div>
+    <div id="palette-color" class="row-scroll"></div>
+    <div class="size-row"><span>الحجم</span><input id="cl-size" type="range" min="6" max="70" value="22" aria-label="الحجم"><span>الشفافية</span><input id="cl-alpha" type="range" min="15" max="100" value="100" aria-label="الشفافية"></div>
+  </div>
+</div>
+
+<!-- ============= استوديو الرسم ============= -->
+<div id="studio-draw" class="studio-screen" role="dialog" aria-modal="true" aria-label="لوحة الرسم">
+  <div class="st-top">
+    <button class="icon-btn" onclick="closeStudio()" aria-label="رجوع" title="رجوع">✕</button>
+    <div class="st-title">✏️ ارسم بحرية</div>
+    <button class="icon-btn" onclick="drawer.undo()" aria-label="تراجع" title="تراجع">↩️</button>
+    <button class="icon-btn" onclick="drawer.redo()" aria-label="إعادة" title="إعادة">↪️</button>
+    <button class="icon-btn" onclick="drawer.clear()" aria-label="مسح الكل" title="مسح الكل">🗑️</button>
+    <button class="icon-btn primary" onclick="downloadDrawing()" aria-label="حفظ صورة" title="حفظ صورة">💾</button>
+  </div>
+  <div class="st-body">
+    <div class="st-stage" id="draw-wrap">
+      <div id="layer-strip" class="row-scroll" aria-label="ملصقات اللوحة"></div>
+      <canvas id="draw-canvas" width="800" height="500"></canvas>
+      <div id="tool-cursor" aria-hidden="true"></div>
+      <div class="st-sheet" id="draw-sheet"><div class="grab"></div><div class="inner" id="sheet-inner"></div></div>
+    </div>
+    <aside class="st-side" id="draw-side">
+      <div id="draw-extras">
+        <div class="sec-h">🪄 مساعدات الرسم</div>
+        <div class="row-scroll" style="flex-wrap:wrap">
+          <button id="opt-smooth" class="chip-btn active" aria-pressed="true">〰️ تنعيم الخطوط</button>
+          <button id="opt-shape" class="chip-btn" aria-pressed="false">🔷 مساعد الأشكال</button>
+          <button class="chip-btn" onclick="drawer.restoreLastOriginal()">✋ أعد رسمي الأصلي</button>
+        </div>
+        <div id="sticker-actions" class="row-scroll mt-2" hidden>
+          <button class="chip-btn" onclick="drawer.transformSelected('bigger')">➕ أكبر</button>
+          <button class="chip-btn" onclick="drawer.transformSelected('smaller')">➖ أصغر</button>
+          <button class="chip-btn" onclick="drawer.transformSelected('rotate')">🔄 تدوير</button>
+          <button class="chip-btn" onclick="drawer.transformSelected('delete')">🗑️ حذف الملصق</button>
+        </div>
+        <div class="sec-h mt-3">🌟 مكتبة الملصقات</div>
+        <div id="sticker-tabs" class="row-scroll mb-2"></div>
+        <div id="sticker-tray" class="flex flex-wrap gap-1"></div>
+        <div id="sticker-count" class="text-xs text-gray-500 mt-1"></div>
+      </div>
+    </aside>
+  </div>
+  <div class="st-dock">
+    <div class="row-scroll" role="toolbar" aria-label="أدوات الرسم">
+      <button id="tool-brush" class="tool-btn active" onclick="setTool('brush')" aria-label="فرشاة" title="فرشاة">🖌️</button>
+      <button id="tool-eraser" class="tool-btn" onclick="setTool('eraser')" aria-label="مطاط" title="مطاط">🧽</button>
+      <button class="brush-btn" data-size="3" aria-label="رفيع"><span class="brush-dot" style="width:5px;height:5px"></span></button>
+      <button class="brush-btn active" data-size="8" aria-label="متوسط"><span class="brush-dot" style="width:10px;height:10px"></span></button>
+      <button class="brush-btn" data-size="16" aria-label="سميك"><span class="brush-dot" style="width:17px;height:17px"></span></button>
+      <button class="brush-btn" data-size="28" aria-label="سميك جدًا"><span class="brush-dot" style="width:25px;height:25px"></span></button>
+      <button class="chip-btn phone-only" id="open-sheet" aria-expanded="false">🌟 ملصقات ومساعدات</button>
+    </div>
+    <div id="palette-draw" class="row-scroll"></div>
+  </div>
+</div>
 
 <div id="footer-root"></div>
 <script src="/js/layout.js"></script>
@@ -241,7 +213,8 @@ const COLORS = [
 
 /* ================ COLORING SHAPES ================ */
 // مكتبة رسومات احترافية متعددة الأجزاء من /js/coloring-shapes.js
-const SHAPES = (window.HARFI_SHAPES || []).slice();
+// الرسوم الهندسية اليدوية القديمة مستبعدة؛ المعرض يعتمد على رسومات OpenMoji الكرتونية والحروف والأرقام
+const SHAPES = (window.HARFI_SHAPES || []).filter(s=>s.cat==='cartoon');
 
 /* ===== حروف وأرقام قابلة للتلوين (أجزاء مستقلة) ===== */
 const glyphSvg = (ch, size) => window.harfiGlyphSvg(ch, size);
@@ -263,7 +236,7 @@ function uniqSvg(markup){
 }
 
 let currentColor = COLORS[0];
-let currentCat = 'arletter';
+let currentCat = 'cartoon';
 
 let currentShapeIdx = 0;
 let colorHistory = []; // {el, prev}
@@ -285,19 +258,17 @@ function renderShapes(){
   const list = SHAPES.filter(s=>s.cat===currentCat);
   const grid = document.getElementById('shapes-grid');
   grid.innerHTML = list.map((s,i)=>`
-    <div class="shape-thumb ${i===0?'active':''}" data-idx="${SHAPES.indexOf(s)}">
+    <button type="button" class="shape-thumb" data-idx="${SHAPES.indexOf(s)}" aria-label="لوّن ${s.name}">
       ${s.url?`<img src="${s.url}" alt="" loading="lazy" style="width:100%;aspect-ratio:1">`:`<svg viewBox="0 0 400 400">${uniqSvg(s.svg)}</svg>`}
-      <div class="lbl">${s.name}</div>
-    </div>
+      <div class="lbl" data-no-i18n>${s.name}</div>
+    </button>
   `).join('');
   grid.querySelectorAll('.shape-thumb').forEach(t=>{
     t.addEventListener('click',()=>{
-      grid.querySelectorAll('.shape-thumb').forEach(x=>x.classList.remove('active'));
-      t.classList.add('active');
+      openStudio('studio-color');
       loadShape(parseInt(t.dataset.idx,10));
     });
   });
-  if (list.length) loadShape(SHAPES.indexOf(list[0]));
 }
 
 let painter = null, loadToken = 0;
@@ -308,6 +279,7 @@ function getPainter(){
 async function loadShape(idx){
   currentShapeIdx = idx;
   const s = SHAPES[idx], token = ++loadToken;
+  document.getElementById('color-title').textContent = '🎨 ' + s.name;
   const glyph = ['arletter','enletter','arnum','ennum'].includes(s.cat);
   const src = glyph ? await HarfiColor.glyphSource(s.name) : s.url ? await HarfiColor.urlSource(s.url) : await HarfiColor.svgSource(s.svg);
   if (token !== loadToken) return;
@@ -408,55 +380,39 @@ document.querySelectorAll('.brush-btn').forEach(b=>{
   });
 });
 
-/* Simple background templates drawn onto canvas */
-function loadTemplate(name){
-  clearCanvas();
-  dctx.save();
-  dctx.strokeStyle = '#2D3436';
-  dctx.lineWidth = 3;
-  dctx.lineJoin = 'round';
-  const cx = canvas.width/2, cy = canvas.height/2;
-  if (name==='flower'){
-    dctx.beginPath(); dctx.arc(cx,cy-40,40,0,Math.PI*2); dctx.stroke();
-    for (let i=0;i<6;i++){
-      const a = i*Math.PI/3;
-      dctx.beginPath(); dctx.ellipse(cx+Math.cos(a)*80, cy-40+Math.sin(a)*80, 40, 25, a, 0, Math.PI*2); dctx.stroke();
-    }
-    dctx.beginPath(); dctx.moveTo(cx, cy); dctx.lineTo(cx, cy+180); dctx.stroke();
-    dctx.beginPath(); dctx.ellipse(cx-50, cy+120, 40, 18, -Math.PI/6, 0, Math.PI*2); dctx.stroke();
-    dctx.beginPath(); dctx.ellipse(cx+50, cy+160, 40, 18, Math.PI/6, 0, Math.PI*2); dctx.stroke();
-  } else if (name==='car'){
-    dctx.beginPath(); dctx.roundRect(cx-180, cy-40, 360, 100, 20); dctx.stroke();
-    dctx.beginPath(); dctx.moveTo(cx-140, cy-40); dctx.lineTo(cx-100, cy-120); dctx.lineTo(cx+100, cy-120); dctx.lineTo(cx+140, cy-40); dctx.stroke();
-    dctx.beginPath(); dctx.arc(cx-110, cy+80, 40, 0, Math.PI*2); dctx.stroke();
-    dctx.beginPath(); dctx.arc(cx+110, cy+80, 40, 0, Math.PI*2); dctx.stroke();
-  } else if (name==='fish'){
-    dctx.beginPath(); dctx.ellipse(cx-40, cy, 180, 100, 0, 0, Math.PI*2); dctx.stroke();
-    dctx.beginPath(); dctx.moveTo(cx+130, cy); dctx.lineTo(cx+220, cy-80); dctx.lineTo(cx+220, cy+80); dctx.closePath(); dctx.stroke();
-    dctx.beginPath(); dctx.arc(cx-110, cy-20, 12, 0, Math.PI*2); dctx.stroke();
-    dctx.beginPath(); dctx.arc(cx-110, cy-20, 5, 0, Math.PI*2); dctx.fill();
-    dctx.beginPath(); dctx.moveTo(cx-140, cy+40); dctx.quadraticCurveTo(cx-90, cy+70, cx-40, cy+40); dctx.stroke();
-  } else if (name==='house'){
-    dctx.beginPath(); dctx.rect(cx-130, cy-40, 260, 200); dctx.stroke();
-    dctx.beginPath(); dctx.moveTo(cx-160, cy-40); dctx.lineTo(cx, cy-180); dctx.lineTo(cx+160, cy-40); dctx.stroke();
-    dctx.beginPath(); dctx.rect(cx-30, cy+50, 60, 110); dctx.stroke();
-    dctx.beginPath(); dctx.rect(cx-100, cy+10, 50, 50); dctx.stroke();
-    dctx.beginPath(); dctx.rect(cx+50, cy+10, 50, 50); dctx.stroke();
-  }
-  dctx.restore();
-  drawer.render();
+/* ================ TABS + STUDIO ================ */
+function openStudio(id){
+  closeStudio(true);
+  document.getElementById(id).classList.add('open');
+  document.body.classList.add('studio-open');
+  if (id==='studio-draw') drawer.render();
 }
-
-/* ================ TABS ================ */
-document.querySelectorAll('.corner-tab').forEach(t=>{
+function closeStudio(silent){
+  document.querySelectorAll('.studio-screen.open').forEach(s=>s.classList.remove('open'));
+  document.body.classList.remove('studio-open');
+  toggleSheet(false);
+  if (!silent) document.querySelectorAll('.corner-tab[data-corner]').forEach(x=>x.classList.toggle('active', x.dataset.corner==='color'));
+}
+document.addEventListener('keydown', e=>{ if (e.key==='Escape') closeStudio(); });
+document.querySelectorAll('.corner-tab[data-corner]').forEach(t=>{
   t.addEventListener('click',()=>{
-    document.querySelectorAll('.corner-tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.corner-tab[data-corner]').forEach(x=>x.classList.remove('active'));
     t.classList.add('active');
-    const c = t.dataset.corner;
-    document.getElementById('corner-color').classList.toggle('hidden', c!=='color');
-    document.getElementById('corner-draw').classList.toggle('hidden', c!=='draw');
+    if (t.dataset.corner==='draw') openStudio('studio-draw');
   });
 });
+/* على الهاتف: الملصقات والمساعدات في درج داخل اللوحة؛ على الكمبيوتر في عمود جانبي */
+const extras = document.getElementById('draw-extras');
+const mqDesk = window.matchMedia('(min-width:900px)');
+function placeExtras(){ (mqDesk.matches ? document.getElementById('draw-side') : document.getElementById('sheet-inner')).appendChild(extras); }
+mqDesk.addEventListener('change', placeExtras); placeExtras();
+function toggleSheet(force){
+  const sh = document.getElementById('draw-sheet'), b = document.getElementById('open-sheet');
+  const open = typeof force==='boolean' ? force : !sh.classList.contains('open');
+  sh.classList.toggle('open', open); b.classList.toggle('active', open); b.setAttribute('aria-expanded', open);
+}
+document.getElementById('open-sheet').addEventListener('click', ()=>toggleSheet());
+document.querySelector('#draw-sheet .grab').addEventListener('click', ()=>toggleSheet(false));
 document.querySelectorAll('.shape-cat').forEach(b=>{
   b.addEventListener('click',()=>{
     document.querySelectorAll('.shape-cat').forEach(x=>x.classList.remove('active'));
