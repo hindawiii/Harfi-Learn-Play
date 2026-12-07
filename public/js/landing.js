@@ -178,7 +178,11 @@
   if (sel) sel.innerHTML = C.sections.filter(s => !s.pro).map(s => `<option>${esc(t(s.ar, s.en))}</option>`).join('');
   let rating = 5;
   const starsBox = $('rv-stars');
-  function paintStars() { if (starsBox) Array.from(starsBox.children).forEach((b, i) => b.classList.toggle('on', i < rating)); }
+  function paintStars() {
+    if (starsBox) Array.from(starsBox.children).forEach((b, i) => { b.classList.toggle('on', i < rating); b.setAttribute('aria-pressed', i < rating ? 'true' : 'false'); });
+    const lbl = $('rv-rate-txt');
+    if (lbl) lbl.textContent = [[ 'يحتاج تحسيناً', 'Needs work' ], [ 'مقبول', 'Okay' ], [ 'جيد', 'Good' ], [ 'رائع', 'Great' ], [ 'ممتاز! 🎉', 'Excellent! 🎉' ]].map(x => t(x[0], x[1]))[rating - 1];
+  }
   if (starsBox) {
     starsBox.innerHTML = [1, 2, 3, 4, 5].map(i => `<button type="button" data-v="${i}" aria-label="${i}">★</button>`).join('');
     starsBox.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { rating = +b.dataset.v; paintStars(); } });

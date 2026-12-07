@@ -43,14 +43,15 @@
   @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
 
   /* Squircle action docks: paired actions stay together on phones */
-  .action-dock { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: min(100%, 540px); margin-inline: auto; padding: 6px; border: 1px solid rgba(255,255,255,.8); border-radius: 22px; background: rgba(255,255,255,.58); box-shadow: 0 12px 34px rgba(45,52,54,.09), inset 0 0 0 1px rgba(45,52,54,.04); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-  .action-dock > a { width: 100%; min-width: 0; min-height: 54px; justify-content: center; text-align: center; white-space: nowrap; }
+  .action-dock { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: min(100%, 460px); margin-inline: auto; padding: 5px; border: 1px solid rgba(255,255,255,.8); border-radius: 22px; background: rgba(255,255,255,.58); box-shadow: 0 12px 34px rgba(45,52,54,.09), inset 0 0 0 1px rgba(45,52,54,.04); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  .action-dock > a { width: 100%; min-width: 0; min-height: 46px; justify-content: center; text-align: center; white-space: nowrap; }
   .btn-primary { background: #FF6B6B; color: #fff; padding: 14px 22px; border: 1px solid rgba(255,255,255,.24); border-radius: 16px; font-weight: 900; font-size: 18px; transition: transform .2s, background .2s, box-shadow .2s; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 7px 18px rgba(255,107,107,.28); }
   .btn-primary:hover { background: #FF5252; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(255,107,107,.36); }
   .btn-ghost { background: rgba(255,255,255,.8); color: #2D3436; padding: 14px 20px; border-radius: 16px; font-weight: 800; font-size: 17px; border: 1px solid #E5E7EB; display: inline-flex; align-items: center; gap: 8px; transition: transform .2s, border-color .2s, color .2s; }
   .btn-ghost:hover { border-color: #FF6B6B; color: #E65252; transform: translateY(-2px); }
   .hero-actions { margin-bottom: 24px; }
-  @media (max-width: 420px) { .action-dock { gap: 5px; padding: 5px; border-radius: 19px; } .action-dock > a { min-height: 50px; padding: 11px 8px; border-radius: 14px; font-size: 15px; gap: 5px; } }
+  .action-dock > a { padding: 10px 14px; font-size: 15px; border-radius: 16px; }
+  @media (max-width: 420px) { .action-dock { gap: 5px; padding: 5px; border-radius: 19px; } .action-dock > a { min-height: 44px; padding: 9px 8px; border-radius: 14px; font-size: 14px; gap: 5px; } }
 
   /* Feature cards */
   .feat { background: #fff; border-radius: 24px; padding: 28px 22px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: all .3s ease; text-decoration: none; color: inherit; display: block; border: 3px solid transparent; }
@@ -63,7 +64,7 @@
   .sec-title { font-size: clamp(26px, 5vw, 38px); font-weight: 900; color: #2D3436; margin-bottom: 6px; }
   .sec-sub { color: #4B5563; font-size: 16px; line-height: 1.7; max-width: 60ch; margin-inline: auto; }
   main > section, body > section { scroll-margin-top: 80px; }
-  section.tight { padding-block: clamp(48px, 8vw, 88px); }
+  section.tight { padding-block: clamp(28px, 5vw, 48px); }
   section.tight .text-center.mb-2 { margin-bottom: clamp(20px, 4vw, 32px) !important; }
   .sec-title { line-height: 1.25; letter-spacing: 0; }
   p { line-height: 1.7; }
@@ -130,11 +131,12 @@
   .step-num { width: 46px; height: 46px; border-radius: 50%; background: #FFD93D; color: #2D3436; font-weight: 900; font-size: 20px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
 
   /* Parent reviews: premium cards with gentle, pausable motion */
-  .reviews-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
-  .reviews-heading { text-align: start; }
+  .reviews-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; margin-bottom: 20px; }
+  .reviews-heading { text-align: center; }
+  .reviews-heading .sec-sub { margin-top: 4px; }
   .reviews-heading .sec-title { margin: 0; }
   .review-action { flex: none; text-align: center; }
-  #open-review { min-height: 46px; padding: 10px 16px; font-size: 15px; box-shadow: 0 5px 15px rgba(255,107,107,.2); }
+  #open-review { min-height: 44px; padding: 9px 18px; font-size: 15px; border-radius: 16px; box-shadow: 0 5px 15px rgba(255,107,107,.2); }
   .q-track { padding-block: 18px 28px; scroll-snap-type: x proximity; }
   .quote { position: relative; isolation: isolate; overflow: hidden; flex: 0 0 min(350px, 86%); min-height: 270px; scroll-snap-align: center; background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(255,253,248,.94)); border-radius: 24px; padding: 22px; box-shadow: 0 12px 30px rgba(45,52,54,.075), inset 0 1px 0 #fff; display: flex; flex-direction: column; gap: 14px; border: 1px solid rgba(45,52,54,.08); user-select: none; transition: border-color .25s, box-shadow .25s, transform .25s; }
   .quote::before { content: '“'; position: absolute; z-index: -1; inset-inline-end: 18px; top: -24px; font: 900 112px/1 'Fredoka', sans-serif; color: #FF6B6B; opacity: .055; }
@@ -154,22 +156,32 @@
   .q-like:hover { transform: translateY(-1px); border-color: #FFC9C9; }
   .q-like.on { border-color: #FFC9C9; background: #FFF1F1; color: #D61F4B; }
   .rv-thanks { margin: 6px 0 0; font-size: 12px; font-weight: 800; color: #087A46; }
-  @media (max-width: 480px) { .reviews-head { gap: 10px; } .reviews-heading .sec-title { font-size: 26px; } #open-review { padding-inline: 12px; font-size: 13px; } .quote { padding: 19px; min-height: 260px; } }
+  @media (max-width: 480px) { .reviews-head { gap: 10px; } .reviews-heading .sec-title { font-size: 26px; } .quote { padding: 19px; min-height: 260px; } }
 
   /* Review modal */
   .rv-modal { position: fixed; inset: 0; background: rgba(15,23,42,.5); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); z-index: 1000; display: flex; align-items: flex-end; justify-content: center; padding: 12px; }
   .rv-modal[hidden] { display: none; }
+  .rv-modal:not([hidden]) .rv-box { animation: rvUp .32s cubic-bezier(.2,.8,.2,1); }
+  @keyframes rvUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (max-width: 639px) { .rv-modal { padding: 0; } .rv-box { border-radius: 28px 28px 0 0; max-width: 100%; padding: 14px 20px calc(20px + env(safe-area-inset-bottom)); } }
+  .rv-handle { width: 44px; height: 5px; border-radius: 99px; background: #D9DCE0; margin: 0 auto 10px; }
+  @media (min-width: 640px) { .rv-handle { display: none; } }
+  .rv-sub { color: #6B7280; font-size: 14px; margin: -4px 0 4px; }
+  .rv-rate-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #FFF8EC; border-radius: 18px; padding: 6px 10px; }
+  .rv-rate-txt { font-weight: 800; color: #B7791F; font-size: 14px; }
+  @media (prefers-reduced-motion: reduce) { .rv-modal .rv-box, .rv-stars button { animation: none !important; transition: none !important; } }
   @media (min-width: 640px) { .rv-modal { align-items: center; } }
   .rv-box { position: relative; background: rgba(255,255,255,.97); border: 1px solid rgba(255,255,255,.8); box-shadow: 0 24px 70px rgba(15,23,42,.22); border-radius: 26px; padding: 24px; width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 6px; max-height: 92vh; overflow: auto; }
   .rv-box h3 { font-size: 22px; font-weight: 900; color: #2D3436; margin-bottom: 6px; }
   .rv-box label { font-size: 13px; font-weight: 800; color: #374151; margin-top: 6px; }
-  .rv-box input, .rv-box select, .rv-box textarea { width: 100%; border: 1px solid #DDDEDF; border-radius: 14px; padding: 11px 13px; font: inherit; background: #fff; }
+  .rv-box input, .rv-box select, .rv-box textarea { width: 100%; border: 1px solid #DDDEDF; border-radius: 16px; padding: 12px 14px; font: inherit; background: #F9FAFB; }
   .rv-box input:focus, .rv-box select:focus, .rv-box textarea:focus { outline: 3px solid rgba(255,107,107,.16); border-color: #FF6B6B; }
   .rv-row { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; }
   .rv-x { position: absolute; top: 14px; inset-inline-end: 14px; width: 40px; height: 40px; border-radius: 50%; background: #F3F4F6; font-weight: 900; }
   .rv-stars { display: flex; gap: 4px; direction: ltr; justify-content: flex-end; }
-  .rv-stars button { font-size: 30px; color: #E5E7EB; min-width: 44px; min-height: 44px; border-radius: 12px; }
-  .rv-stars button.on { color: #E9AC20; }
+  .rv-stars button { font-size: 28px; color: #E5E7EB; min-width: 44px; min-height: 44px; border-radius: 12px; transition: transform .18s, color .18s; }
+  .rv-stars button:active { transform: scale(1.25); }
+  .rv-stars button.on { color: #E9AC20; transform: scale(1.08); }
   .rv-err { color: #D61F4B; font-size: 13px; font-weight: 700; }
   .rv-box .btn-primary { margin-top: 12px; }
   .cta-banner { background: linear-gradient(135deg, #FF6B6B 0%, #FFB86B 100%); border-radius: 30px; padding: 40px 24px; text-align: center; color: #fff; box-shadow: 0 20px 40px rgba(255,107,107,.25); }
@@ -322,7 +334,7 @@
 <section class="tight bg-fade-5">
   <div class="max-w-6xl mx-auto px-4">
     <div class="reviews-head">
-      <div class="reviews-heading"><h2 class="sec-title" data-ar="آراء الأهل" data-en="Parent reviews">آراء الأهل</h2></div>
+      <div class="reviews-heading"><h2 class="sec-title" data-ar="آراء الأهل" data-en="Parent reviews">آراء الأهل</h2><p class="sec-sub" data-ar="تجارب عائلات تتعلم مع حرفي" data-en="Stories from families learning with Harfi">تجارب عائلات تتعلم مع حرفي</p></div>
       <div class="review-action">
         <button type="button" class="btn-primary" id="open-review" data-ar="✍️ أضف رأيك" data-en="✍️ Add your review">✍️ أضف رأيك</button>
         <p class="rv-thanks" id="rv-thanks" role="status" aria-live="polite" hidden data-ar="شكراً! أُضيف رأيك" data-en="Thank you! Your review was added">شكراً! أُضيف رأيك</p>
@@ -342,12 +354,14 @@
 <!-- REVIEW MODAL -->
 <div class="rv-modal" id="review-modal" hidden>
   <form class="rv-box" id="review-form" role="dialog" aria-modal="true" aria-labelledby="review-title" novalidate>
+    <div class="rv-handle" aria-hidden="true"></div>
     <button type="button" class="rv-x" data-close aria-label="إغلاق">✕</button>
-    <h3 id="review-title" data-ar="شاركنا رأيك" data-en="Share your review">شاركنا رأيك</h3>
+    <h3 id="review-title" data-ar="✍️ شاركنا رأيك" data-en="✍️ Share your review">✍️ شاركنا رأيك</h3>
+    <p class="rv-sub" data-ar="رأيك يساعد عائلات أخرى ويُحفظ على هذا الجهاز" data-en="Your review helps other families and stays on this device">رأيك يساعد عائلات أخرى ويُحفظ على هذا الجهاز</p>
     <label data-ar="تقييمك" data-en="Your rating">تقييمك</label>
-    <div class="rv-stars" id="rv-stars"></div>
+    <div class="rv-rate-row"><span class="rv-rate-txt" id="rv-rate-txt" aria-live="polite"></span><div class="rv-stars" id="rv-stars"></div></div>
     <label for="rv-name" data-ar="الاسم (مثال: أم سارة)" data-en="Name (e.g. Sarah’s mum)">الاسم (مثال: أم سارة)</label>
-    <input id="rv-name" maxlength="40" />
+    <input id="rv-name" maxlength="40" autocomplete="name" />
     <div class="rv-row">
       <div><label for="rv-age" data-ar="عمر الطفل" data-en="Child age">عمر الطفل</label><input id="rv-age" type="number" min="2" max="12" /></div>
       <div><label for="rv-fav" data-ar="القسم المفضل" data-en="Favorite section">القسم المفضل</label><select id="rv-fav"></select></div>
